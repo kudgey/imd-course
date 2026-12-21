@@ -36,7 +36,7 @@ const label = computed(() => view.value.map(v => `${v.name}: хибна трив
         <text :x="X0" y="18" class="b txt-unc">Shenzhen</text>
         <text :x="change + 6" y="18" class="b txt-cyan">Montgomery</text>
         <g v-for="v in view" :key="v.name">
-          <text :x="X0" :y="v.base - HIGH - 4 + 10" class="sm">{{ v.name }}</text>
+          <text :x="X0" :y="v.base - HIGH - 4 + 10" class="sm">{{ v.name.replace(' на опорні знімки', '') }}</text>
           <line :x1="X0" :x2="X0 + W" :y1="v.base" :y2="v.base" class="ax" />
           <polyline :points="v.pts" class="sum" />
           <line :x1="X0" :x2="X0 + W" :y1="v.limit" :y2="v.limit" class="lim" />
