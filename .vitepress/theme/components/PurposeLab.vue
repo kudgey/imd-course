@@ -3,7 +3,7 @@
 import { computed, ref } from 'vue'
 import data from '../../data/lec18_purpose.json'
 
-const goals = [['queue', 'радить, кому аналіз першому'], ['screen', 'шукає хворобу в огляді здорових'], ['archive', 'рахує підозрілі знімки за рік']]
+const goals = [['queue', 'радить, кому аналіз першому'], ['screen', 'шукає хворобу на скринінгу'], ['archive', 'рахує підозрілі знімки за рік']]
 const people = [['adult', 'люди від 15 років'], ['child', 'діти до 15 років']]
 const classes = ['не виріб', 'I', 'IIa', 'IIb', 'III']
 const goal = ref('queue'), who = ref('adult')
