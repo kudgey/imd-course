@@ -1,110 +1,65 @@
 <script setup lang="ts">
-/**
- * Витік через відбір ознак (лекція 07, розділ «Відбір ознак поза крос-валідацією як витік»).
- * Дані — tools/gen_lec07_leak.py: мітки dev-частини S1 (638 знімків), N гаусових шумових ознак
- * (без зв’язку з міткою) або шум разом із 66 реальними ознаками; k ознак відбирає SelectKBest(f_classif)
- * один раз до крос-валідації або всередині конвеєра на кожному фолді; далі логістична регресія,
- * StratifiedGroupKFold(5) за пацієнтами, 5 повторів. Точка N = 2000, k = 20 збігається з виводом
- * блоку коду (перевіряє --check генератора).
- */
-import { ref, computed } from 'vue'
+/* Відбір 20 ознак із чистого шуму до фолдів або всередині (лекція 07). Дані: tools/gen_lec07_leak.py, k = 20. */
+import { computed, ref } from 'vue'
 import data from '../../data/lec07_leak.json'
 
 const NS = data.N as number[]
-const KS = data.k as number[]
-const TABLE = { noise: data.noise as Record<string, number[]>, real: data.real as Record<string, number[]> }
-const ni = ref(NS.indexOf(2000))
-const ki = ref(KS.indexOf(20))
-const variant = ref<'noise' | 'real'>('noise')
-const get = (n: number, k: number, mode: string) => TABLE[variant.value][`${n}_${k}_${mode}`]
-const cur = computed(() => {
-  const b = get(NS[ni.value], KS[ki.value], 'before'), i = get(NS[ni.value], KS[ki.value], 'inside')
-  return { b, i, gap: b[0] - i[0] }
-})
-const num = (v: number, d = 3) => v.toFixed(d).replace('.', ',').replace('-', '−')
-const big = (v: number) => v.toLocaleString('uk-UA').replace(/\s/g, ' ')
-
-const W = 380, H = 200, PL = 36, PR = 12, PT = 10, PB = 30
-const Y0 = 0.35, Y1 = 1.0
-const X = (j: number) => PL + (j / (KS.length - 1)) * (W - PL - PR)
-const Y = (v: number) => PT + (1 - (v - Y0) / (Y1 - Y0)) * (H - PT - PB)
-const pathFor = (mode: string) => computed(() => KS.map((k, j) => `${X(j).toFixed(1)},${Y(get(NS[ni.value], k, mode)[0]).toFixed(1)}`).join(' '))
-const beforePath = pathFor('before')
-const insidePath = pathFor('inside')
-const yTicks = [0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
+const cell = (n: number, mode: string) => (data.noise as Record<string, number[]>)[`${n}_20_${mode}`]
+const ni = ref(0)
+const mode = ref<'before' | 'inside'>('before')
+const n = computed(() => NS[ni.value])
+const cur = computed(() => cell(n.value, mode.value))
+const f3 = (v: number) => v.toFixed(3).replace('.', ',').replace('-', '−')
+const big = (v: number) => String(v).replace(/(\d)(?=(\d{3})+$)/g, '$1 ')
+const X = (i: number) => 92 + i * 122
+const Y = (v: number) => 200 - (v - 0.4) * 440
+const path = (m: string) => 'M' + NS.map((q, i) => `${X(i)} ${Y(cell(q, m)[0]).toFixed(1)}`).join(' L')
+const r3 = (v: number) => Math.round(v * 1000) / 1000 // різниця показаних чисел, щоб її можна було повторити
+const gap = computed(() => r3(cell(n.value, 'before')[0]) - r3(cell(n.value, 'inside')[0]))
 </script>
 
 <template>
-  <div class="lab">
-    <div class="lab__head">
-      <div>
-        <div class="lab__title">Відбір ознак до крос-валідації і всередині неї</div>
-        <div class="lab__sub">
-          Мітки ТБ 638 dev-знімків і N шумових ознак, не пов’язаних із міткою. Відібрати k «найкращих» за F-статистикою,
-          потім логістична регресія і AUC на п’яти валідаційних фолдах (середнє ± SD за 5 повторами).
-        </div>
-      </div>
+  <div class="uk-sf fl">
+    <div class="dg-wrap">
+      <svg class="dg narrow" viewBox="0 0 760 246" role="img" :aria-label="`${n} стовпців шуму, відбір ${mode === 'before' ? 'на всіх знімках' : 'усередині фолду'}: AUC у звіті ${f3(cur[0])}`">
+        <g v-for="v in [0.5, 0.6, 0.7, 0.8]" :key="v">
+          <line x1="66" x2="740" :y1="Y(v)" :y2="Y(v)" :class="['ln', v === 0.5 ? 'out dash' : 'thin']" />
+          <text x="56" :y="Y(v) + 5" class="r sm">{{ String(v).replace('.', ',') }}</text>
+        </g>
+        <text x="740" :y="Y(0.5) + 32" class="r b txt-out">0,5 — чесна відповідь</text>
+        <path :d="path('before')" :class="['ln fat pink', { off: mode !== 'before' }]" />
+        <path :d="path('inside')" :class="['ln fat enc', { off: mode !== 'inside' }]" />
+        <line :x1="X(ni)" :x2="X(ni)" :y1="Y(cur[0] - cur[1])" :y2="Y(cur[0] + cur[1])" class="ln fat" />
+        <circle :cx="X(ni)" :cy="Y(cur[0])" r="8" :class="mode === 'before' ? 'fill-pink' : 'fill-enc'" />
+        <text v-for="(q, i) in NS" :key="q" :x="X(i)" y="236" :class="['c', i === ni ? 'b' : 'sm']">{{ big(q) }}</text>
+      </svg>
     </div>
-
-    <div class="lab__controls">
-      <label class="lab__ctl">
-        <span>шумових ознак N: <b>{{ big(NS[ni]) }}</b></span>
-        <input v-model.number="ni" type="range" min="0" :max="NS.length - 1" step="1" aria-label="Кількість шумових ознак">
-      </label>
-      <label class="lab__ctl">
-        <span>відібрати k: <b>{{ KS[ki] }}</b></span>
-        <input v-model.number="ki" type="range" min="0" :max="KS.length - 1" step="1" aria-label="Кількість відібраних ознак">
-      </label>
-      <div class="lab__ctl">
-        <span>ознаки</span>
-        <div class="lab__pills">
-          <button type="button" class="lab__pill" :class="{ 'is-on': variant === 'noise' }" @click="variant = 'noise'">лише шум</button>
-          <button type="button" class="lab__pill" :class="{ 'is-on': variant === 'real' }" @click="variant = 'real'">шум + 66 реальних</button>
-        </div>
-      </div>
+    <label class="fl-ctl"><span>Стовпців шуму: <b>{{ big(n) }}</b></span>
+      <input v-model.number="ni" type="range" min="0" :max="NS.length - 1" step="1" aria-label="Кількість стовпців шуму" /></label>
+    <div class="fl-ctl"><span>Де відібрати 20 найкращих:</span>
+      <div class="fl-pick" role="group" aria-label="Місце відбору">
+        <button type="button" :aria-pressed="mode === 'before'" @click="mode = 'before'">на всіх знімках</button>
+        <button type="button" :aria-pressed="mode === 'inside'" @click="mode = 'inside'">усередині фолду</button>
+      </div></div>
+    <div class="fl-out" aria-live="polite">
+      <div :class="mode === 'before' ? 'bad' : 'ok'"><b>{{ f3(cur[0]) }} ± {{ f3(cur[1]) }}</b>AUC у звіті, ± розкид п’яти повторів</div>
+      <div :class="mode === 'before' ? 'bad' : 'ok'"><b>{{ mode === 'before' ? '+' + f3(gap) : 'немає' }}</b>{{ mode === 'before' ? 'завищення проти відбору всередині фолду' : 'завищення: у шумі немає знань, і звіт це каже' }}</div>
     </div>
-
-    <div class="lab__stats">
-      <div class="lab__stat is-warm"><b>{{ num(cur.b[0]) }} ± {{ num(cur.b[1]) }}</b><span>AUC, відбір до CV</span></div>
-      <div class="lab__stat is-green"><b>{{ num(cur.i[0]) }} ± {{ num(cur.i[1]) }}</b><span>AUC, відбір усередині CV</span></div>
-      <div class="lab__stat"><b>{{ num(cur.gap) }}</b><span>завищення оцінки</span></div>
-    </div>
-
-    <svg :viewBox="`0 0 ${W} ${H}`" class="fl__svg" role="img" aria-label="AUC залежно від k для двох способів відбору">
-      <g v-for="v in yTicks" :key="'y' + v">
-        <line :x1="PL" :x2="W - PR" :y1="Y(v)" :y2="Y(v)" :class="v === 0.5 ? 'fl__half' : 'fl__grid'" />
-        <text :x="PL - 4" :y="Y(v) + 3" text-anchor="end" class="fl__lbl">{{ num(v, 1) }}</text>
-      </g>
-      <text v-for="(k, j) in KS" :key="'x' + k" :x="X(j)" :y="H - PB + 13" text-anchor="middle" class="fl__lbl">{{ k }}</text>
-      <text :x="(PL + W - PR) / 2" :y="H - 3" text-anchor="middle" class="fl__lbl">відібрано ознак k (при N = {{ big(NS[ni]) }})</text>
-      <polyline :points="beforePath" class="fl__before" />
-      <polyline :points="insidePath" class="fl__inside" />
-      <line :x1="X(ki)" :x2="X(ki)" :y1="PT" :y2="H - PB" class="fl__cur" />
-    </svg>
-    <div class="fl__legend">
-      <span><i class="fl__k fl__k--b"></i>відбір до CV</span>
-      <span><i class="fl__k fl__k--i"></i>відбір усередині CV</span>
-      <span><i class="fl__k fl__k--h"></i>AUC 0,5 — вгадування</span>
-    </div>
-    <p class="lab__note">
-      На чистому шумі правильна оцінка тримається біля 0,5 за будь-яких N і k, а відбір до крос-валідації дає тим вищу AUC,
-      чим більше шумових ознак є з чого вибирати. Із реальними ознаками розрив зникає, поки k мале і в набір потрапляють
-      сильні реальні ознаки; він з’являється знову, коли k велике і разом із ними відбирається шум.
-    </p>
   </div>
 </template>
 
 <style scoped>
-.fl__svg { width: 100%; height: auto; display: block; }
-.fl__grid { stroke: var(--uk-line); stroke-width: 0.6; }
-.fl__half { stroke: var(--vp-c-text-3); stroke-width: 1; stroke-dasharray: 4 3; }
-.fl__lbl { fill: var(--vp-c-text-3); font-size: 9px; }
-.fl__before { fill: none; stroke: var(--uk-warm); stroke-width: 2; }
-.fl__inside { fill: none; stroke: var(--uk-green); stroke-width: 2; }
-.fl__cur { stroke: var(--vp-c-text-1); stroke-width: 1; stroke-dasharray: 2 2; }
-.fl__legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; font-size: 0.76rem; color: var(--vp-c-text-3); margin-top: 0.3rem; }
-.fl__k { display: inline-block; width: 18px; height: 0; border-top: 2px solid; vertical-align: middle; margin-right: 0.35rem; }
-.fl__k--b { border-color: var(--uk-warm); }
-.fl__k--i { border-color: var(--uk-green); }
-.fl__k--h { border-top: 1px dashed var(--vp-c-text-3); }
+.ln { transition: opacity .2s; } .off { opacity: .18; }
+.fl-ctl { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; margin-top: 12px; font-size: 16px; }
+.fl-ctl span { min-width: 210px; } .fl-ctl b { font-family: var(--vp-font-family-mono); }
+.fl-ctl input { flex: 1; min-width: 160px; height: 40px; accent-color: var(--f-train); }
+.fl-pick { display: flex; gap: 8px; }
+.fl-pick button { min-height: 40px; padding: 0 14px; border: 1px solid var(--f-line); border-radius: 10px; background: var(--f-surface); color: var(--f-text); font: 600 15px var(--vp-font-family-base); cursor: pointer; }
+.fl-pick button[aria-pressed='true'] { border-color: var(--f-train); box-shadow: inset 0 0 0 1px var(--f-train); color: var(--f-train); }
+.fl-pick button:focus-visible { outline: 2px solid var(--f-train); outline-offset: 2px; }
+.fl-out { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.fl-out div { padding: 10px 14px; border: 1px solid var(--f-line); border-left-width: 4px; border-radius: 12px; font-size: 14.5px; line-height: 1.4; color: var(--f-text-2); background: var(--f-surface); }
+.fl-out b { display: block; font-size: 21px; color: var(--f-text); font-variant-numeric: tabular-nums; }
+.fl-out .bad { border-left-color: var(--f-pink); } .fl-out .ok { border-left-color: var(--f-out); }
+@media (max-width: 640px) { .fl .dg text { font-size: 25px; } .fl-out { grid-template-columns: 1fr; gap: 6px; } .fl-pick button { padding: 0 10px; font-size: 14px; } }
 </style>
