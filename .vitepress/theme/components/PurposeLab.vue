@@ -18,28 +18,32 @@ const rows = computed(() => ([
   ['Мінімум ВООЗ: знайдено хворих, не потривожено здорових', now.value.target, base.target],
   ['Закони про персональні дані', 'діють', 'діють'],
   ['Чого бракує в даних прототипу', now.value.lack, base.lack],
-]).map(([name, v, b]) => ({ name, v, changed: v !== b })))
+]).map(([name, v, b]) => ({ name, v, changed: v !== b, minor: name.startsWith('Закони') || name.startsWith('Клінічні') })))
 const count = computed(() => rows.value.filter(r => r.changed).length + (now.value.mdr !== base.mdr ? 1 : 0))
 </script>
 
 <template>
   <div class="uk-sf pl">
     <div class="pl-box">
-      <p class="pl-q">Програма…</p>
+      <div class="pl-ctl">
+      <div class="pl-q">Програма…</div>
       <div class="pl-row" role="radiogroup" aria-label="Що робить програма">
         <button v-for="[k, t] in goals" :key="k" type="button" role="radio" :aria-checked="goal === k" :class="{ on: goal === k }" @click="goal = k">{{ t }}</button>
       </div>
-      <p class="pl-q">Для кого</p>
+      <div class="pl-q">Для кого</div>
       <div class="pl-row" role="radiogroup" aria-label="Для кого програма">
         <button v-for="[k, t] in people" :key="k" type="button" role="radio" :aria-checked="who === k" :class="{ on: who === k }" @click="who = k">{{ t }}</button>
       </div>
+      </div>
+      <div class="pl-res">
       <div class="pl-scale" aria-live="polite" :aria-label="now.mdr === 'не виріб' ? 'Не медичний виріб' : `Клас ризику ${now.mdr}`">
         <span v-for="c in classes" :key="c" :class="{ on: c === now.mdr }">{{ c }}</span>
       </div>
       <dl>
-        <div v-for="r in rows" :key="r.name" :class="{ changed: r.changed }"><dt>{{ r.name }}</dt><dd>{{ r.v }}</dd></div>
+        <div v-for="r in rows" :key="r.name" :class="{ changed: r.changed, minor: r.minor }"><dt>{{ r.name }}</dt><dd>{{ r.v }}</dd></div>
       </dl>
-      <p class="pl-note">{{ count ? `Рожева смуга — інше, ніж у сортування дорослих. Мережа та сама.` : 'Початкове призначення: сортування дорослих.' }}</p>
+      <div class="pl-note">{{ count ? `Рожева смуга — інше, ніж у сортування дорослих. Мережа та сама.` : 'Початкове призначення: сортування дорослих.' }}</div>
+      </div>
     </div>
   </div>
 </template>
@@ -58,5 +62,9 @@ dl { margin: 0; } dl > div { display: grid; grid-template-columns: 250px 1fr; ga
 dl > div.changed { border-left-color: var(--f-pink); background: color-mix(in srgb, var(--f-pink) 7%, var(--f-surface)); }
 dt { font-size: 14.5px; font-weight: 400; color: var(--f-text-2); } dd { margin: 0; font-size: 15px; color: var(--f-text); }
 .pl-note { margin: 10px 0 0; font-size: 14px; color: var(--f-text-2); }
+/* на весь екран: ліворуч вибір, праворуч наслідки; два рядки, які майже не змінюються, лишаються в тексті лекції */
+:global(.dk-zoom .pl-box) { display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: 0 22px; align-items: center; }
+:global(.dk-zoom .pl-ctl .pl-row) { flex-direction: column; } :global(.dk-zoom .pl-ctl .pl-row button) { text-align: left; }
+:global(.dk-zoom .pl-res dl > div) { grid-template-columns: 172px minmax(0, 1fr); } :global(.dk-zoom .pl-res .minor) { display: none; }
 @media (max-width: 640px) { .pl-box { padding: 12px; } dl > div { grid-template-columns: 1fr; gap: 0; } .pl-row button { flex: 1 1 100%; text-align: left; } }
 </style>
