@@ -76,7 +76,7 @@ const path = (m: string) => 'M' + row(m).bad.map((v, i) => `${X(D[i]).toFixed(1)
 .pc-note { margin: 10px 0 0; font-size: 14.5px; line-height: 1.45; color: var(--f-text-2); }
 .pc-out .sam { border-left-color: var(--f-enc); } .pc-out .medsam { border-left-color: var(--f-cyan); }
 @media (max-width: 640px) {
-  .pc .dg text { font-size: 25px; } .pc-ctl { display: block; } .pc-ctl input { width: 100%; }
+  .pc .dg text { font-size: 25px; } .pc-ctl { display: block; } .pc-ctl input { width: 100%; margin: 0; }
   .pc-out { grid-template-columns: 1fr; gap: 6px; }
 }
 </style>
