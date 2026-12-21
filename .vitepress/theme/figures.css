@@ -1,0 +1,98 @@
+/* Мова схем курсу (v4, 12.2026) — за зразком конспекту Modern AI.
+   Колір = роль, однаково в усіх лекціях:
+     enc    синій       ознаки, encoder            out    зелений      вихід, результат
+     train  фіолетовий  те, що навчається          unc    бурштиновий  вхідні дані, знімок
+     cyan   бірюзовий   нормалізація, друга модель pink   рожевий      втрата, помилка
+     frozen сірий пунктир — заморожено */
+:root {
+  --f-surface: #ffffff; --f-surface-2: #f1f2f6; --f-line: #cfd0dc;
+  --f-text: #1b1b27; --f-text-2: #565769; --f-text-3: #7d7e90;
+  --f-enc: #257de0; --f-train: #6a4ce2; --f-out: #008a3a; --f-unc: #c07a00;
+  --f-cyan: #0e8aa8; --f-pink: #cf3f8a; --f-frozen: #7b7b86;
+  --f-grad: linear-gradient(100deg, var(--f-enc), var(--f-train) 55%, var(--f-pink));
+  --f-shadow: 0 1px 2px rgba(20, 20, 50, .05), 0 4px 16px rgba(20, 20, 50, .06);
+}
+.dark {
+  --f-surface: #1d1d27; --f-surface-2: #272733; --f-line: #43435a;
+  --f-text: #ededf4; --f-text-2: #b0b0c2; --f-text-3: #8c8ca0;
+  --f-enc: #58a3f2; --f-train: #a595f5; --f-out: #35c069; --f-unc: #e5aa3a;
+  --f-cyan: #35b8d6; --f-pink: #ec6aae; --f-frozen: #9090a0;
+  --f-shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 6px 20px rgba(0, 0, 0, .35);
+}
+.uk-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.g0-enc { stop-color: color-mix(in srgb, var(--f-enc) 24%, var(--f-surface)); } .g1-enc { stop-color: color-mix(in srgb, var(--f-cyan) 10%, var(--f-surface)); }
+.g0-train { stop-color: color-mix(in srgb, var(--f-train) 24%, var(--f-surface)); } .g1-train { stop-color: color-mix(in srgb, var(--f-pink) 10%, var(--f-surface)); }
+.g0-out { stop-color: color-mix(in srgb, var(--f-out) 22%, var(--f-surface)); } .g1-out { stop-color: color-mix(in srgb, var(--f-cyan) 9%, var(--f-surface)); }
+.g0-unc { stop-color: color-mix(in srgb, var(--f-unc) 26%, var(--f-surface)); } .g1-unc { stop-color: color-mix(in srgb, var(--f-pink) 9%, var(--f-surface)); }
+.g0-cyan { stop-color: color-mix(in srgb, var(--f-cyan) 24%, var(--f-surface)); } .g1-cyan { stop-color: color-mix(in srgb, var(--f-enc) 9%, var(--f-surface)); }
+.g0-pink { stop-color: color-mix(in srgb, var(--f-pink) 22%, var(--f-surface)); } .g1-pink { stop-color: color-mix(in srgb, var(--f-unc) 9%, var(--f-surface)); }
+.g0-plain { stop-color: var(--f-surface); } .g1-plain { stop-color: var(--f-surface-2); }
+#mk-arr path { fill: var(--f-text-2); }
+#mk-arr-enc path { fill: var(--f-enc); } #mk-arr-train path { fill: var(--f-train); } #mk-arr-out path { fill: var(--f-out); }
+#mk-arr-unc path { fill: var(--f-unc); } #mk-arr-cyan path { fill: var(--f-cyan); } #mk-arr-pink path { fill: var(--f-pink); }
+
+.uk-sf { display: flex; flex-direction: column; margin: 26px 0 30px; }
+.uk-sf .dg-wrap {
+  overflow-x: auto; padding: 14px; border: 1px solid var(--f-line); border-radius: 16px; box-shadow: var(--f-shadow);
+  background:
+    radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--f-enc) 7%, transparent), transparent 60%),
+    radial-gradient(110% 90% at 100% 100%, color-mix(in srgb, var(--f-train) 7%, transparent), transparent 60%),
+    var(--f-surface);
+}
+.uk-sf svg.dg { display: block; width: 100%; height: auto; min-width: 620px; font-family: var(--vp-font-family-base); }
+.uk-sf svg.dg.narrow { min-width: 0; }
+.dg text { fill: var(--f-text); font-size: 14px; }
+.dg text.sm { font-size: 13px; fill: var(--f-text-2); } .dg text.lg { font-size: 16px; } .dg text.xl { font-size: 20px; font-weight: 660; }
+.dg text.b { font-weight: 640; } .dg text.mono { font-family: var(--vp-font-family-mono); font-size: 13px; }
+.dg text.c { text-anchor: middle; } .dg text.r { text-anchor: end; }
+.dg text.k { font-weight: 650; font-size: 11.5px; letter-spacing: .07em; text-transform: uppercase; fill: var(--f-text-3); }
+.dg .box { fill: url(#gr-plain) var(--f-surface-2); stroke: var(--f-line); stroke-width: 1.4; }
+.dg .box.enc { fill: url(#gr-enc) var(--f-surface-2); stroke: var(--f-enc); } .dg .box.train { fill: url(#gr-train) var(--f-surface-2); stroke: var(--f-train); }
+.dg .box.out { fill: url(#gr-out) var(--f-surface-2); stroke: var(--f-out); } .dg .box.unc { fill: url(#gr-unc) var(--f-surface-2); stroke: var(--f-unc); }
+.dg .box.cyan { fill: url(#gr-cyan) var(--f-surface-2); stroke: var(--f-cyan); } .dg .box.pink { fill: url(#gr-pink) var(--f-surface-2); stroke: var(--f-pink); }
+.dg .box.frozen { fill: var(--f-surface-2); stroke: var(--f-frozen); stroke-dasharray: 5 3; } .dg .box.ghost { fill: none; stroke: var(--f-line); stroke-dasharray: 4 4; }
+.dg .ln { fill: none; stroke: var(--f-text-2); stroke-width: 1.6; } .dg .ln.dash { stroke-dasharray: 5 4; } .dg .ln.thin { stroke-width: 1; stroke: var(--f-line); } .dg .ln.fat { stroke-width: 2.6; }
+.dg .ln.enc { stroke: var(--f-enc); } .dg .ln.train { stroke: var(--f-train); } .dg .ln.out { stroke: var(--f-out); } .dg .ln.unc { stroke: var(--f-unc); } .dg .ln.cyan { stroke: var(--f-cyan); } .dg .ln.pink { stroke: var(--f-pink); } .dg .ln.frozen { stroke: var(--f-frozen); }
+.dg text.txt-enc { fill: var(--f-enc); } .dg text.txt-train { fill: var(--f-train); } .dg text.txt-out { fill: var(--f-out); } .dg text.txt-unc { fill: var(--f-unc); } .dg text.txt-cyan { fill: var(--f-cyan); } .dg text.txt-pink { fill: var(--f-pink); }
+.dg .fill-enc { fill: var(--f-enc); } .dg .fill-train { fill: var(--f-train); } .dg .fill-out { fill: var(--f-out); } .dg .fill-unc { fill: var(--f-unc); } .dg .fill-cyan { fill: var(--f-cyan); } .dg .fill-pink { fill: var(--f-pink); } .dg .fill-frozen { fill: var(--f-frozen); }
+.dg .cell { stroke: var(--f-surface); stroke-width: 2; } .dg .pic { image-rendering: auto; }
+
+/* кроки */
+.uk-sf [data-s] { transition: opacity .25s; }
+.uk-sf.live [data-s]:not(.on) { opacity: .16; }
+.uk-sf.live [data-s].on { filter: drop-shadow(0 2px 6px color-mix(in srgb, var(--f-train) 32%, transparent)); }
+.uk-sf ol.sf-steps { margin: 12px 0 0; } .uk-sf.ready ol.sf-steps { display: none; }
+.sf-bar { display: flex; align-items: center; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+.sf-btn { min-height: 40px; padding: 0 16px; border-radius: 10px; border: 1px solid var(--f-line); background: var(--f-surface); color: var(--f-text); font: 600 15px var(--vp-font-family-base); cursor: pointer; }
+.sf-btn:disabled { opacity: .45; cursor: default; }
+.sf-btn.primary { background: linear-gradient(100deg, #1f6fd0, #6a4ce2 60%, #b8327a); border: 0; color: #fff; }
+.sf-btn:focus-visible { outline: 2px solid var(--f-train); outline-offset: 2px; }
+.sf-n { min-width: 48px; text-align: center; font: 600 14px var(--vp-font-family-mono); color: var(--f-text-2); }
+.sf-dots { display: flex; gap: 5px; align-items: center; margin-left: 4px; }
+.sf-dots i { width: 8px; height: 8px; border-radius: 99px; background: var(--f-line); cursor: pointer; transition: width .2s; }
+.sf-dots i.on { width: 22px; background: var(--f-grad); } .sf-dots i.done { background: color-mix(in srgb, var(--f-train) 45%, var(--f-line)); }
+.sf-cap { position: relative; min-height: 5.2em; margin-top: 10px; padding: 12px 16px 12px 20px; font-size: 16px; line-height: 1.55; background: var(--f-surface); border: 1px solid var(--f-line); border-radius: 14px; box-shadow: var(--f-shadow); }
+.sf-cap::before { content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 4px; border-radius: 4px; background: var(--f-grad); }
+.sf-cap .sf-h { background: var(--f-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.uk-sf figcaption { margin-top: 10px; font-size: 14.5px; line-height: 1.55; color: var(--f-text-2); }
+.uk-sf figcaption p { margin: 0; font-size: inherit; line-height: inherit; }
+/* приклад із числами в кроці */
+.uk-sf .ex { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 10px 0 2px; padding: 10px 12px; border-radius: 10px; background: color-mix(in srgb, var(--f-enc) 6%, var(--f-surface-2)); font-size: 15px; font-variant-numeric: tabular-nums; }
+.uk-sf .ex .op { font-weight: 600; font-size: 18px; color: var(--f-text-2); }
+.uk-sf .ex .lbl { display: block; margin-bottom: 3px; text-align: center; font-weight: 600; font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--f-text-3); }
+.uk-sf .mxw { display: inline-flex; flex-direction: column; align-items: center; }
+.vp-doc .uk-sf table.mx { display: table; position: relative; width: auto; margin: 0 6px; border-collapse: separate; border-spacing: 3px; overflow: visible; font: 500 14px var(--vp-font-family-mono); }
+.uk-sf table.mx::before, .uk-sf table.mx::after { content: ""; position: absolute; top: 0; bottom: 0; width: 6px; border: 1.6px solid var(--f-text-2); }
+.uk-sf table.mx::before { left: -5px; border-right: 0; border-radius: 4px 0 0 4px; } .uk-sf table.mx::after { right: -5px; border-left: 0; border-radius: 0 4px 4px 0; }
+.vp-doc .uk-sf table.mx tr { background: none; border: 0; }
+.vp-doc .uk-sf table.mx td { border: 0; min-width: 0 !important; padding: 3px 7px; text-align: right; border-radius: 5px; background: color-mix(in srgb, var(--f-enc) calc(var(--v, 0) * 55%), transparent); }
+.vp-doc .uk-sf table.mx td.hl { box-shadow: inset 0 0 0 1.6px var(--f-train); }
+
+/* «Розрахунок» під формулою — той самий вигляд, що в курсах ML та AI */
+.vp-doc .custom-block.info { border: 1px solid var(--uk-line); border-left: 4px solid var(--uk-accent); background: var(--uk-accent-soft); }
+.vp-doc .custom-block.info .custom-block-title { color: var(--uk-accent); font-size: 15px; }
+.vp-doc .custom-block { font-size: 15.5px; line-height: 1.6; } .vp-doc .custom-block p { font-size: inherit; line-height: inherit; }
+
+@media print { .sf-bar, .sf-cap { display: none; } .uk-sf.ready ol.sf-steps { display: block; } .uk-sf.live [data-s] { opacity: 1 !important; } }
+@media (prefers-reduced-motion: reduce) { .uk-sf [data-s], .sf-dots i { transition: none; } }
+@media (max-width: 640px) { .uk-sf svg.dg:not(.narrow) { min-width: 740px; } .uk-sf .ex { gap: 8px 10px; padding: 10px; font-size: 14px; } .vp-doc .uk-sf table.mx { font-size: 13px; } .vp-doc .uk-sf table.mx td { padding: 2px 5px; } .uk-sf .dg-wrap { padding: 10px; } .sf-btn { padding: 0 12px; } }

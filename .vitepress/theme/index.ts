@@ -2,6 +2,7 @@ import DefaultTheme from 'vitepress/theme'
 import type { Theme } from 'vitepress'
 import { defineAsyncComponent, h } from 'vue'
 import './style.css'
+import './figures.css'
 
 import Figure from './components/Figure.vue'
 import RunOutput from './components/RunOutput.vue'
@@ -15,6 +16,8 @@ import Compare from './components/Compare.vue'
 import Timeline from './components/Timeline.vue'
 import Resources from './components/Resources.vue'
 import Flow from './components/Flow.vue'
+import StepFigure from './components/StepFigure.vue'
+import FigDefs from './components/FigDefs.vue'
 
 // Віджети лекцій (*Lab.vue) реєструються автоматично за іменем файлу: новий віджет не
 // потребує правки цього файла. Реєстрація асинхронна — кожен віджет (код і імпортовані
@@ -26,11 +29,13 @@ export default {
   extends: DefaultTheme,
   Layout() {
     return h(DefaultTheme.Layout, null, {
+      'layout-top': () => h(FigDefs),
       'layout-bottom': () => h(PresToggle),
     })
   },
   enhanceApp({ app }) {
     app.component('Figure', Figure)
+    app.component('StepFigure', StepFigure)
     app.component('RunOutput', RunOutput)
     app.component('CodeFold', CodeFold)
     app.component('CourseHome', CourseHome)
