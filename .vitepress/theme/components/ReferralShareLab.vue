@@ -64,3 +64,8 @@ circle.ok { --c: color-mix(in srgb, var(--f-enc) 42%, var(--f-surface)); } circl
 .rs-out p { margin: 0; line-height: 1.6; } .rs-out b { color: var(--f-text); font-variant-numeric: tabular-nums; }
 @media (max-width: 640px) { .rs .dg text { font-size: 26px; } .rs-out { grid-template-columns: 1fr; gap: 6px; } }
 </style>
+<style>
+/* на екрані показу: точки ліворуч, важіль і числа праворуч */
+.dk .rs { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 10px 26px; align-items: center; }
+.dk .rs > .dg-wrap { grid-row: 1 / span 3; } .dk .rs .dg text { font-size: 22px; } .dk .rs > .rs-out { grid-template-columns: 1fr; }
+</style>

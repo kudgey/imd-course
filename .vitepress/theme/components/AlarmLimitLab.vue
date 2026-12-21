@@ -79,3 +79,9 @@ circle.bad { fill: var(--f-pink); } circle.good { fill: var(--f-out); }
 .al-note { margin: 8px 0 0; font-size: 13.5px; color: var(--f-text-2); }
 @media (max-width: 640px) { .al .dg text { font-size: 24px; } .al-out { grid-template-columns: 1fr; gap: 6px; } }
 </style>
+<style>
+/* на екрані показу: графік ліворуч, межа й числа праворуч */
+.dk .al { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 10px 26px; align-items: center; }
+.dk .al > .dg-wrap { grid-row: 1 / span 3; } .dk .al .dg text { font-size: 22px; } .dk .al > .al-out { grid-template-columns: 1fr; }
+.dk .al > .al-note { grid-column: 1 / -1; margin: 0; font-size: 14px; line-height: 1.4; }
+</style>
