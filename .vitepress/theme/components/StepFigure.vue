@@ -2,11 +2,12 @@
 /* Покрокова схема: у слоті — <svg class="dg"> з елементами data-s="номер кроку" (можна "2 3")
    і <ol class="sf-steps"> з підписами кроків. Крок 0 — уся схема. Без JavaScript і під час
    друку видно всю схему й усі підписи списком. */
-import { computed, nextTick, onMounted, ref } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 
 const root = ref<HTMLElement | null>(null)
 const caps = ref<string[]>([])
 const step = ref(0)
+const wide = ref(false)   // схема ширша за екран (телефон)
 const total = computed(() => caps.value.length)
 let parts: Element[] = []
 
@@ -39,16 +40,24 @@ function key(e: KeyboardEvent) {
   if (e.key === 'ArrowRight') { go(step.value + 1); e.preventDefault() }
   if (e.key === 'ArrowLeft') { go(step.value - 1); e.preventDefault() }
 }
+function measure() {
+  const w = root.value?.querySelector<HTMLElement>('.dg-wrap')
+  wide.value = !!w && w.scrollWidth > w.clientWidth + 4
+}
+onBeforeUnmount(() => removeEventListener('resize', measure))
 onMounted(() => {
   if (!root.value) return
   parts = Array.from(root.value.querySelectorAll('[data-s]'))
   caps.value = Array.from(root.value.querySelectorAll('ol.sf-steps > li')).map(li => li.innerHTML)
+  measure()
+  addEventListener('resize', measure)
 })
 </script>
 
 <template>
   <figure ref="root" class="uk-sf" :class="{ ready: total > 0 }">
     <slot />
+    <p v-if="wide" class="sf-wide">Схема ширша за екран — її можна гортати вбік.</p>
     <div v-if="total" class="sf-bar" role="group" aria-label="Кроки схеми" @keydown="key">
       <button type="button" class="sf-btn" :disabled="step === 0" @click="go(step - 1)">← Назад</button>
       <span class="sf-n">{{ step }} / {{ total }}</span>

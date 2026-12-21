@@ -96,3 +96,4 @@
 @media print { .sf-bar, .sf-cap { display: none; } .uk-sf.ready ol.sf-steps { display: block; } .uk-sf.live [data-s] { opacity: 1 !important; } }
 @media (prefers-reduced-motion: reduce) { .uk-sf [data-s], .sf-dots i { transition: none; } }
 @media (max-width: 640px) { .uk-sf svg.dg:not(.narrow) { min-width: 740px; } .uk-sf .ex { gap: 8px 10px; padding: 10px; font-size: 14px; } .vp-doc .uk-sf table.mx { font-size: 13px; } .vp-doc .uk-sf table.mx td { padding: 2px 5px; } .uk-sf .dg-wrap { padding: 10px; } .sf-btn { padding: 0 12px; } }
+.vp-doc .uk-sf .sf-wide { margin: 6px 2px 0; font-size: 13px; line-height: 1.4; color: var(--vp-c-text-2); }
