@@ -15,6 +15,9 @@ const published = course.blocks
   .flatMap(b => b.lectures.map(l => l.n))
   .filter(n => existsSync(`${root}lectures/${n}.md`))
 
+// Лекції, для яких є повноекранний показ (slides/NN.md): на їхніх сторінках стоїть кнопка «Презентація».
+const slides = published.filter(n => existsSync(`${root}slides/${n}.md`))
+
 export default defineConfig({
   title: course.short,
   description: `Магістерський курс «${course.title}». КПІ ім. Ігоря Сікорського.`,
@@ -43,6 +46,7 @@ export default defineConfig({
   ],
   themeConfig: {
     published,
+    slides,
     outline: { level: [2, 2], label: 'На цій сторінці' },
     nav: [
       ...(published.length ? [{ text: 'Лекції', link: `/lectures/${published[0]}` }] : []),

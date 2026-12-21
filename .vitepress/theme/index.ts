@@ -1,13 +1,13 @@
 import DefaultTheme from 'vitepress/theme'
-import type { Theme } from 'vitepress'
-import { defineAsyncComponent, h } from 'vue'
+import { useData, type Theme } from 'vitepress'
+import { defineAsyncComponent, defineComponent, h } from 'vue'
 import './style.css'
 import './figures.css'
 
 import Figure from './components/Figure.vue'
 import RunOutput from './components/RunOutput.vue'
 import CodeFold from './components/CodeFold.vue'
-import PresToggle from './components/PresToggle.vue'
+import PresButton from './components/PresButton.vue'
 import CourseHome from './components/CourseHome.vue'
 import Materials from './components/Materials.vue'
 import Cards from './components/Cards.vue'
@@ -18,6 +18,8 @@ import Resources from './components/Resources.vue'
 import Flow from './components/Flow.vue'
 import StepFigure from './components/StepFigure.vue'
 import FigDefs from './components/FigDefs.vue'
+import Deck from './deck/Deck.vue'
+import Slide from './deck/Slide.vue'
 
 // Віджети лекцій (*Lab.vue) реєструються автоматично за іменем файлу: новий віджет не
 // потребує правки цього файла. Реєстрація асинхронна — кожен віджет (код і імпортовані
@@ -25,17 +27,27 @@ import FigDefs from './components/FigDefs.vue'
 // З eager: true усі віджети всіх лекцій потрапляли в спільний бандл кожної сторінки.
 const labs = import.meta.glob('./components/*Lab.vue') as Record<string, () => Promise<{ default: any }>>
 
+// Повноекранний показ лекції — окрема сторінка /slides/NN зі своїм макетом (layout: deck).
+const Layout = defineComponent({
+  setup() {
+    const { frontmatter } = useData()
+    return () => frontmatter.value.layout === 'deck'
+      ? h(Deck)
+      : h(DefaultTheme.Layout, null, {
+          'layout-top': () => h(FigDefs),
+          'doc-before': () => h(PresButton),
+          'layout-bottom': () => h(PresButton, { float: true }),
+        })
+  },
+})
+
 export default {
   extends: DefaultTheme,
-  Layout() {
-    return h(DefaultTheme.Layout, null, {
-      'layout-top': () => h(FigDefs),
-      'layout-bottom': () => h(PresToggle),
-    })
-  },
+  Layout,
   enhanceApp({ app }) {
     app.component('Figure', Figure)
     app.component('StepFigure', StepFigure)
+    app.component('Slide', Slide)
     app.component('RunOutput', RunOutput)
     app.component('CodeFold', CodeFold)
     app.component('CourseHome', CourseHome)

@@ -1,0 +1,105 @@
+/* Повноекранний показ лекції: сцена 1280 × 720, кольори — ролі зі схем (figures.css). */
+html.dk-on { overflow: hidden; font-size: 16px; }
+.dk { position: fixed; inset: 0; z-index: 100; overflow: hidden; color: var(--f-text); font-family: var(--vp-font-family-base);
+  background: radial-gradient(90% 80% at 0% 0%, color-mix(in srgb, var(--f-enc) 9%, transparent), transparent 60%),
+    radial-gradient(90% 80% at 100% 100%, color-mix(in srgb, var(--f-train) 10%, transparent), transparent 60%), var(--f-surface); }
+.dk.idle { cursor: none; }
+.dk-stage, .dk-stage > div, .dk-stage > div > div { height: 100%; }
+.dk-cell { position: absolute; inset: 0; display: none; }
+.dk-cell.cur { display: block; }
+.dk-slide { position: absolute; left: 50%; top: 50%; width: 1280px; height: 720px; margin: -360px 0 0 -640px; padding: 26px 44px 30px;
+  transform: scale(var(--sc)); display: grid; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0; animation: dk-in .22s ease-out; }
+@keyframes dk-in { from { opacity: 0; } }
+.dk-slide > header { margin-bottom: 14px; }
+.dk-slide > header p { margin: 0; font-size: 15px; line-height: 20px; font-weight: 600; color: var(--f-train); }
+.dk-slide > header h2 { margin: 0; font-size: 36px; line-height: 1.16; font-weight: 660; letter-spacing: -.018em; }
+.dk-slide > footer { position: absolute; right: 44px; bottom: 10px; font: 600 14px var(--vp-font-family-mono); color: var(--f-text-2); } .dk-slide > footer span { opacity: .6; }
+
+/* текст */
+.dk .dk-body { min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 18px; font-size: 26px; line-height: 1.42; letter-spacing: 0; }
+.dk .vp-doc p, .dk .vp-doc li { margin: 0; font-size: inherit; line-height: inherit; max-width: none; }
+.dk .vp-doc ul, .dk .vp-doc ol { margin: 0; padding-left: 1.15em; display: grid; gap: 12px; }
+.dk .vp-doc strong { font-weight: 660; }
+.dk .vp-doc mjx-container { margin: 0 !important; overflow: visible; } .dk .dk-body mjx-container[display="true"] { font-size: 1.22em; padding: 14px 18px; } .dk .dk-cols mjx-container[display="true"] { font-size: 1.04em; padding: 14px 12px; }
+.dk .vp-doc code { font-size: .86em; }
+.dk .dk-note { font-size: 20px; line-height: 1.4; color: var(--f-text-2); }
+.dk .dk-cols { display: grid; gap: 40px; align-items: center; } .dk .dk-cols > div { display: grid; gap: 18px; min-width: 0; }
+.dk .dk-later { color: var(--f-text-2); text-align: center; font-size: 40px; }
+.dk .is-next[data-f] { visibility: hidden; opacity: 0; } .dk [data-f] { transition: opacity .25s; }
+
+/* текстові екрани: крупніше, оптичний центр трохи вище за геометричний */
+.dk .k-text .dk-body, .dk .k-table .dk-body { padding-bottom: 36px; } .dk .k-text .dk-body { font-size: 30px; gap: 24px; } .dk .k-text .dk-cols > div { gap: 22px; }
+
+/* титул і перехід до частини */
+.dk .k-title, .dk .k-part { grid-template-rows: minmax(0, 1fr); }
+.dk .k-title .dk-body { justify-content: center; gap: 30px; } .dk .k-title h1 { margin: 0; max-width: 1080px; font-size: 62px; line-height: 1.08; font-weight: 680; letter-spacing: -.028em; }
+.dk .k-title p { font-size: 27px; color: var(--f-text-2); max-width: 900px; }
+.dk .k-part .dk-body { justify-content: center; } .dk .k-part ol { list-style: none; padding: 0; gap: 8px; }
+.dk .k-part li { padding: 12px 24px; border-left: 5px solid var(--f-line); font-size: 30px; color: var(--f-text-3); }
+.dk .k-part li.on { border-image: var(--f-grad) 1; padding-block: 18px; font-size: 50px; line-height: 1.15; font-weight: 670; letter-spacing: -.02em; color: var(--f-text); }
+
+/* схема: підпис кроку під нею або збоку */
+.dk .k-fig .dk-body { align-items: center; } .dk .k-fig .uk-sf, .dk .k-pic .uk-sf { margin: 0; }
+.dk .k-fig .dg { width: var(--w); height: auto; min-width: 0; display: block; font-family: var(--vp-font-family-base); overflow: visible; }
+.dk .k-fig ol.sf-steps { display: none; } .dk .k-fig .dk-note { font-size: 23px; text-align: center; max-width: 1080px; }
+.dk .k-fig.side { grid-template-columns: minmax(0, 1fr) 312px; column-gap: 26px; } .dk .k-fig.side > header { grid-column: 1 / -1; }
+.dk .dk-cap { align-self: center; min-height: 104px; margin: 14px 0 0; padding: 14px 20px 14px 24px; position: relative; font-size: 22px; line-height: 1.4; border: 1px solid var(--f-line); border-radius: 16px; background: var(--f-surface); box-shadow: var(--f-shadow); }
+.dk .dk-cap::before { content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 5px; border-radius: 5px; background: var(--f-grad); }
+.dk .side .dk-cap { margin: 0; padding: 18px 18px 18px 24px; font-size: 21.5px; }
+.dk .dk-cap .uk-sf { display: block; margin: 0; } .dk .dk-cap .ex { font-size: 18px; margin: 10px 0 0; } .dk .dk-cap .ex .lbl { font-size: 14px; } .dk .dk-cap table.mx { width: auto; font-size: 17px; line-height: 1.2; border-collapse: separate; } .dk .dk-cap table.mx td { padding: 3px 9px; border: 0; }
+.dk .k-fig .dg text.k { font-size: 13px; letter-spacing: .04em; }
+.dk-dots { display: flex; gap: 6px; margin-bottom: 8px; } .dk-dots i { width: 9px; height: 9px; border-radius: 9px; background: var(--f-line); } .dk-dots i.on { width: 26px; background: var(--f-grad); } .dk-dots i.done { background: color-mix(in srgb, var(--f-train) 45%, var(--f-line)); }
+.dk [data-s] { transition: opacity .25s; } .dk [data-s].is-next { opacity: .07; } .dk [data-s].is-on { filter: drop-shadow(0 2px 6px color-mix(in srgb, var(--f-train) 40%, transparent)); }
+
+/* числа, плитки, знімки */
+.dk .dk-tiles { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 20px; }
+.dk .dk-tile { display: flex; flex-direction: column; gap: 8px; padding: 20px 22px; border: 1px solid var(--f-line); border-top: 5px solid var(--c, var(--f-line)); border-radius: 18px; background: var(--f-surface); box-shadow: var(--f-shadow); font-size: 22px; line-height: 1.36; }
+.dk .dk-tile .big { font-size: 58px; line-height: 1.05; font-weight: 690; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.dk .dk-tile .head { font-size: 25px; line-height: 1.2; font-weight: 660; } .dk .dk-tile p { color: var(--f-text-2); }
+.dk .dk-tile img, .dk .dk-pics img { display: block; width: 100%; border-radius: 12px; background: #000; margin: 0; }
+.dk .dk-pics { display: flex; justify-content: center; gap: 20px; } .dk .dk-pics figure { margin: 0; flex: 1 1 0; min-width: 0; } .dk .dk-pics figcaption { margin-top: 8px; text-align: center; font-size: 20px; line-height: 1.3; color: var(--f-text-2); }
+.dk .dk-shot { display: flex; flex-direction: column; align-items: center; gap: 10px; min-height: 0; } .dk .dk-shot img { max-height: 480px; max-width: 100%; border-radius: 12px; background: #fff; padding: 8px; }
+.dk .role-enc { --c: var(--f-enc); } .dk .role-train { --c: var(--f-train); } .dk .role-out { --c: var(--f-out); } .dk .role-unc { --c: var(--f-unc); } .dk .role-cyan { --c: var(--f-cyan); } .dk .role-pink { --c: var(--f-pink); } .dk .role-frozen { --c: var(--f-frozen); }
+
+/* таблиця й код */
+.dk .vp-doc table { display: table; width: 100%; margin: 0; font-size: 24px; line-height: 1.32; border-collapse: collapse; overflow: visible; }
+.dk .vp-doc tr, .dk .vp-doc tr:nth-child(2n) { background: none; border: 0; } .dk .vp-doc th { padding: 10px 14px; border: 0; border-bottom: 2px solid var(--f-text-2); background: none; text-align: left; font-size: 18px; font-weight: 650; color: var(--f-text-2); }
+.dk .vp-doc td { font-size: inherit; line-height: inherit; padding: 11px 14px; border: 0; border-bottom: 1px solid var(--f-line); } .dk .vp-doc td:first-child { font-weight: 640; }
+.dk .dk-small table { font-size: 21px; } .dk .dk-small td { padding: 8px 12px; } .dk .dk-small ul { font-size: 21px; gap: 9px; }
+.dk .vp-doc div[class*="language-"] { margin: 0; border-radius: 16px; } .dk .vp-doc div[class*="language-"] pre { padding: 18px 0; overflow: visible; } .dk .vp-doc div[class*="language-"] code { padding: 0 24px; font-size: 18px; line-height: 1.55; } .dk .vp-doc div[class*="language-"] .lang, .dk .vp-doc div[class*="language-"] button.copy, .dk .vp-doc .line-numbers-wrapper { display: none; }
+.dk .vp-doc .line-numbers-mode { padding-left: 0; }
+.dk .dk-outp { margin: 0; padding: 16px 22px; border-radius: 16px; border: 1px solid var(--f-line); border-left: 5px solid var(--f-out); background: var(--f-surface); font: 500 19px/1.55 var(--vp-font-family-mono); white-space: pre-wrap; }
+
+/* питання до зали */
+.dk .k-quiz .dk-body { gap: 26px; } .dk .dk-opts { display: grid; gap: 14px; }
+.dk .dk-opt { display: flex; align-items: center; gap: 18px; width: 100%; padding: 17px 24px; text-align: left; font: 500 26px/1.32 var(--vp-font-family-base); color: var(--f-text); border: 2px solid var(--f-line); border-radius: 18px; background: var(--f-surface); cursor: pointer; transition: opacity .25s, border-color .25s; }
+.dk .dk-opt b { flex: none; width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; background: var(--f-surface-2); font-size: 21px; }
+.dk .dk-opt:hover { border-color: var(--f-train); } .dk .rev .dk-opt { opacity: .42; } .dk .rev .dk-opt.picked { opacity: .8; border-color: var(--f-pink); }
+.dk .rev .dk-opt[data-ok] { opacity: 1; border-color: var(--f-out); background: color-mix(in srgb, var(--f-out) 10%, var(--f-surface)); } .dk .rev .dk-opt[data-ok] b { background: var(--f-out); color: var(--f-surface); }
+.dk .dk-why { font-size: 25px; min-height: 72px; }
+
+/* віджети: ті самі, що в лекції, лише більші */
+.dk .k-widget .dk-body { justify-content: center; padding-top: 6px; } .dk .k-widget .uk-sf { margin: 0; } .dk .k-widget .dk-zoom { zoom: var(--z, 1.35); } .dk .k-widget .kl { max-width: 1000px; margin: 0 auto; } .dk .kl .kl-tabs { justify-content: center; }
+
+/* керування */
+.dk-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: color-mix(in srgb, var(--f-line) 60%, transparent); } .dk-bar i { display: block; height: 100%; background: var(--f-grad); transition: width .25s; }
+.dk-nav { position: absolute; left: 14px; bottom: 9px; display: flex; gap: 6px; transition: opacity .3s; z-index: 5; }
+.dk.idle:not(.over) .dk-nav { opacity: 0; } .dk-nav:focus-within { opacity: 1 !important; }
+.dk-nav button, .dk-parts button { height: 29px; padding: 0 12px; border: 1px solid var(--f-line); border-radius: 10px; background: var(--f-surface); color: var(--f-text-2); font: 500 13.5px var(--vp-font-family-base); cursor: pointer; }
+.dk-nav button:nth-child(-n+2) { font-size: 20px; line-height: 1; } .dk-nav button:hover, .dk-parts button:hover { color: var(--f-text); border-color: var(--f-train); }
+.dk button:focus-visible { outline: 3px solid var(--f-train); outline-offset: 2px; }
+.dk-black { position: absolute; inset: 0; background: #000; z-index: 20; }
+
+/* огляд */
+.dk.over { overflow-y: auto; cursor: auto; } .dk.over .dk-stage, .dk.over .dk-stage > div, .dk.over .dk-stage > div > div { height: auto; }
+.dk.over .dk-stage > div > div { display: grid; grid-template-columns: repeat(auto-fill, minmax(256px, 1fr)); gap: 18px; padding: 70px 24px 80px; justify-items: center; }
+.dk.over .dk-cell { position: relative; inset: auto; display: block; width: 256px; height: 144px; border-radius: 10px; overflow: hidden; border: 1px solid var(--f-line); background: var(--f-surface); cursor: pointer; } .dk.over .dk-cell * { pointer-events: none; }
+.dk.over .dk-cell.cur { outline: 3px solid var(--f-train); outline-offset: 2px; } .dk.over .dk-slide { left: 0; top: 0; margin: 0; transform-origin: 0 0; transform: scale(.2); animation: none; } .dk.over .dk-slide > footer { font-size: 40px; color: var(--f-text); }
+.dk.over .dk-nav { position: fixed; } .dk-parts { position: fixed; left: 0; right: 0; top: 0; display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 24px; background: color-mix(in srgb, var(--f-surface) 92%, transparent); z-index: 6; }
+
+@media (prefers-reduced-motion: reduce) { .dk-slide { animation: none; } .dk * { transition: none !important; } }
+@media print {
+  @page { size: 1280px 720px; margin: 0; }
+  html.dk-on { overflow: visible; } .dk-stage, .dk-stage > div, .dk-stage > div > div { height: auto; } .dk { position: static; overflow: visible; background: none; } .dk-nav, .dk-bar, .dk-parts, .dk-black { display: none !important; }
+  .dk-cell { position: relative; display: block !important; width: 1280px; height: 720px; break-after: page; overflow: hidden; } .dk-slide { transform: none; left: 0; top: 0; margin: 0; animation: none; }
+}

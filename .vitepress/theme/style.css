@@ -375,84 +375,34 @@ mjx-container[jax='SVG'] svg {
   font-weight: 600;
 }
 
-/* --- режим презентації --------------------------------------------------- */
+/* --- кнопка «Презентація» ------------------------------------------------ */
 
-html.uk-pres {
-  font-size: 21px;
+.uk-pres-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.1rem;
+  padding: 0.6rem 1.05rem;
+  font: 600 0.92rem var(--vp-font-family-base);
+  color: #fff;
+  background: linear-gradient(100deg, #1f6fd0, #6a4ce2 60%, #b8327a);
+  border-radius: 12px;
+  text-decoration: none;
 }
 
-html.uk-pres .VPSidebar,
-html.uk-pres .VPLocalNav,
-html.uk-pres .VPDocAside,
-html.uk-pres .VPFooter {
-  display: none !important;
-}
+.uk-pres-btn:hover { filter: brightness(1.08); }
+.uk-pres-btn:focus-visible { outline: 3px solid var(--uk-accent); outline-offset: 2px; }
 
-html.uk-pres .VPContent.has-sidebar {
-  padding-left: 0 !important;
-  padding-right: 0 !important;
-}
-
-html.uk-pres .VPDoc {
-  padding: 0 2rem !important;
-}
-
-/* у звичайному режимі ширину тримає VitePress; тут центруємо самі */
-html.uk-pres .VPDoc .container {
-  max-width: 1120px !important;
-  margin: 0 auto !important;
-  display: block !important;
-}
-
-html.uk-pres .VPDoc .content,
-html.uk-pres .VPDoc.has-aside .content-container,
-html.uk-pres .VPDoc .content-container {
-  max-width: none !important;
-  margin: 0 !important;
-  padding: 0 !important;
-}
-
-html.uk-pres .vp-doc > div > p {
-  max-width: none;
-}
-
-html.uk-pres .uk-figure__frame img {
-  max-height: 68vh;
-}
-
-.uk-pres-toggle {
+.uk-pres-btn.float {
   position: fixed;
   right: 1rem;
   bottom: 1rem;
-  z-index: 60;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.5rem 0.85rem;
-  font-size: 0.8rem;
-  font-weight: 500;
-  font-family: var(--vp-font-family-base);
-  color: var(--vp-c-text-2);
-  background: var(--vp-c-bg-elv);
-  border: 1px solid var(--uk-line);
+  z-index: 30;
+  margin: 0;
+  padding: 0.5rem 0.9rem;
+  font-size: 0.82rem;
   border-radius: 999px;
-  cursor: pointer;
-  box-shadow: 0 3px 14px rgba(0, 0, 0, 0.09);
-  transition: all 0.18s ease;
-}
-
-.uk-pres-toggle:hover {
-  color: var(--uk-accent);
-  border-color: var(--uk-accent);
-}
-
-.uk-pres-toggle kbd {
-  font-family: var(--vp-font-family-mono);
-  font-size: 0.68rem;
-  padding: 0.1em 0.3em;
-  border: 1px solid var(--uk-line);
-  border-radius: 4px;
-  background: var(--vp-c-bg);
+  box-shadow: 0 3px 14px rgba(0, 0, 0, 0.18);
 }
 
 /* --- головна сторінка ---------------------------------------------------- */
@@ -782,5 +732,5 @@ html.uk-pres .uk-figure__frame img {
 
 /* Режим презентації на телефоні не потрібен, а плаваюча кнопка перекриває текст */
 @media (max-width: 720px) {
-  .uk-pres-toggle { display: none !important; }
+  .uk-pres-btn { display: none !important; }
 }
