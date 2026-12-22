@@ -1,7 +1,8 @@
 <script setup lang="ts">
 /* Повноекранний показ лекції. Сцена 1280 × 720 масштабується під екран.
    → пробіл PageDown — далі (спершу кроки, потім наступний екран), ← PageUp — назад,
-   Home/End, O — огляд, F — на весь екран, T — тема, B — затемнити. */
+   Home/End, O — огляд, F — на весь екран, T — тема, B — затемнити.
+   Esc — на крок назовні: затемнення → огляд → повний екран → текст лекції. */
 import { computed, onBeforeUnmount, onMounted, provide, reactive, ref, watch } from 'vue'
 import { Content, useData, useRouter, withBase } from 'vitepress'
 import FigDefs from '../components/FigDefs.vue'
@@ -43,6 +44,17 @@ function leave() {
   if (document.fullscreenElement) document.exitFullscreen()
   router.go(withBase(`/lectures/${frontmatter.value.lecture}`))
 }
+/* З повного екрана браузер виходить сам, і деякі віддають те саме натискання ще й сторінці:
+   воно не має заодно закрити показ. Утримана клавіша (repeat) теж рахується за одне натискання. */
+let offFull = -1e9
+function escape(e: KeyboardEvent) {
+  if (e.repeat) return
+  if (black.value) black.value = false
+  else if (document.fullscreenElement) document.exitFullscreen()
+  else if (performance.now() - offFull < 250) return
+  else if (over.value) overview(false)
+  else leave()
+}
 function key(e: KeyboardEvent) {
   if (e.metaKey || e.ctrlKey || e.altKey) return
   const el = e.target as HTMLElement
@@ -53,7 +65,7 @@ function key(e: KeyboardEvent) {
     ArrowRight: next, ArrowDown: next, PageDown: next, Space: next, Enter: () => (over.value ? overview(false) : next()),
     ArrowLeft: prev, ArrowUp: prev, PageUp: prev, Backspace: prev,
     Home: () => to(1), End: () => to(total.value), KeyO: () => overview(), KeyF: screen, KeyT: () => { isDark.value = !isDark.value },
-    KeyB: () => { black.value = !black.value }, Escape: () => { black.value = false; overview(false) },
+    KeyB: () => { black.value = !black.value }, Escape: () => escape(e),
   }
   if (!acts[k]) return
   e.preventDefault()
@@ -72,7 +84,11 @@ function wake() { idle.value = false; clearTimeout(timer); timer = setTimeout(()
 /* миша будить кнопки рухом, палець — дотиком; після самого натискання, щоб не влучити в кнопку, якої ще не видно */
 function hover(e: PointerEvent) { if (e.pointerType === 'mouse') wake() }
 function fit() { scale.value = Math.min(innerWidth / 1280, innerHeight / 720) }
-function onFull() { full.value = !!document.fullscreenElement }
+function onFull() {
+  const was = full.value
+  full.value = !!document.fullscreenElement
+  if (was && !full.value) { offFull = performance.now(); wake() }       // кнопки видно одразу, зокрема «До лекції»
+}
 function down(e: TouchEvent) { pinch = e.touches.length > 1; x0 = e.changedTouches[0].clientX; y0 = e.changedTouches[0].clientY }
 function up(e: TouchEvent) {
   const t = e.target as HTMLElement, dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0
@@ -109,7 +125,7 @@ onBeforeUnmount(() => {
       <button type="button" title="Огляд (O)" @click="overview()">{{ over ? 'Закрити огляд' : 'Огляд' }}</button>
       <button v-if="canFull" type="button" title="На весь екран (F)" @click="screen">{{ full ? 'Вийти з екрана' : 'На весь екран' }}</button>
       <button type="button" title="Тема (T)" @click="isDark = !isDark">{{ ready && isDark ? 'Світла' : 'Темна' }}</button>
-      <button type="button" title="До тексту лекції" @click="leave">До лекції</button>
+      <button type="button" title="До тексту лекції (Esc)" @click="leave">До лекції</button>
     </nav>
     <div v-if="over" class="dk-parts"><button v-for="p in partsList" :key="p.from" type="button" @click="overview(false); to(p.from)">{{ p.t }}</button></div>
     <div v-if="black" class="dk-black" @click="black = false" />
