@@ -106,7 +106,7 @@ const bars = (() => {
 </script>
 
 <template>
-  <div class="uk-sf cw">
+  <div class="uk-sf cw cw-ct">
     <div class="dg-wrap cw-grid">
       <div>
         <div class="cw-frame" :style="{ aspectRatio: ratio }">
@@ -184,8 +184,8 @@ const bars = (() => {
 .cw-more { margin-top: 12px; font-size: 15px; } .cw-more summary { cursor: pointer; font-weight: 600; }
 .cw-more p, .cw-note { margin: 8px 0 0; font-size: 14.5px; line-height: 1.45; color: var(--f-text-2); }
 /* у показі на весь екран графік і ручки мають вміститися разом */
-:global(.dk-zoom .cw-grid) { grid-template-columns: 290px 480px; justify-content: center; gap: 60px; }
-:global(.dk-zoom .cw-ctl input) { height: 30px; }
+:global(.dk-zoom .cw-ct .cw-grid) { grid-template-columns: 290px 480px; justify-content: center; gap: 60px; }
+:global(.dk-zoom .cw-ct .cw-ctl input) { height: 30px; }
 @media (max-width: 640px) {
   .cw-grid { grid-template-columns: 1fr; } .cw .dg text.sm { font-size: 15px; }
   .cw-out { grid-template-columns: 1fr; gap: 6px; } .cw-out b { display: inline; margin-right: 8px; } .cw-ctl span { min-width: 112px; }

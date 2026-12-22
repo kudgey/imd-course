@@ -30,7 +30,7 @@ const label = computed(() => view.value.map(v => `${v.name}: хибна трив
 </script>
 
 <template>
-  <div class="uk-sf al">
+  <div class="uk-sf al al-limit">
     <div class="dg-wrap">
       <svg class="dg narrow" viewBox="0 0 760 312" role="img" :aria-label="label">
         <text :x="X0" y="18" class="b txt-unc">Shenzhen</text>
@@ -81,7 +81,7 @@ circle.bad { fill: var(--f-pink); } circle.good { fill: var(--f-out); }
 </style>
 <style>
 /* на екрані показу: графік ліворуч, межа й числа праворуч */
-.dk .al { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 10px 26px; align-items: center; }
-.dk .al > .dg-wrap { grid-row: 1 / span 3; } .dk .al .dg text { font-size: 22px; } .dk .al > .al-out { grid-template-columns: 1fr; }
-.dk .al > .al-note { grid-column: 1 / -1; margin: 0; font-size: 14px; line-height: 1.4; }
+.dk .al-limit { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 10px 26px; align-items: center; }
+.dk .al-limit > .dg-wrap { grid-row: 1 / span 3; } .dk .al-limit .dg text { font-size: 22px; } .dk .al-limit > .al-out { grid-template-columns: 1fr; }
+.dk .al-limit > .al-note { grid-column: 1 / -1; margin: 0; font-size: 14px; line-height: 1.4; }
 </style>
