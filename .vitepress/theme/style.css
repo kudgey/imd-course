@@ -734,3 +734,9 @@ mjx-container[jax='SVG'] svg {
 @media (max-width: 720px) {
   .uk-pres-btn { display: none !important; }
 }
+
+/* Вікно 1280–1365 px (звичайний ноутбук): меню й зміст трохи вужчі, щоб схема (від 620 px) стала в колонку без прокрутки. */
+@media (min-width: 1280px) and (max-width: 1365px) {
+  :root { --vp-sidebar-width: 268px; }
+  .VPDoc.has-aside .aside { max-width: 232px; padding-left: 8px; }
+}
