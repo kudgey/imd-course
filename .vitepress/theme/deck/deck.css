@@ -27,16 +27,17 @@ html.dk-on { overflow: hidden; font-size: 16px; }
 .dk .dk-later { color: var(--f-text-2); text-align: center; font-size: 40px; }
 .dk .is-next[data-f] { visibility: hidden; opacity: 0; } .dk [data-f] { transition: opacity .25s; }
 
+/* нагадування: проста схема ліворуч, кілька слів праворуч */
+.dk .k-remind > header p { width: fit-content; padding: 1px 12px; border-radius: 99px; background: color-mix(in srgb, var(--f-train) 13%, var(--f-surface)); }
+.dk .k-remind .uk-sf { margin: 0; } .dk .k-remind .uk-sf .dg-wrap { padding: 16px 18px; } .dk .k-remind .dg { min-width: 0; } .dk .k-remind .dk-cols { gap: 48px; } .dk .k-remind .dk-body { font-size: 29px; padding-bottom: 30px; }
+
 /* текстові екрани: крупніше, оптичний центр трохи вище за геометричний */
 .dk .k-text .dk-body, .dk .k-table .dk-body { padding-bottom: 36px; } .dk .k-text .dk-body { font-size: 30px; gap: 24px; } .dk .k-text .dk-cols > div { gap: 22px; }
 
 /* титул і перехід до частини */
-.dk .k-title, .dk .k-part { grid-template-rows: minmax(0, 1fr); }
+.dk .k-title { grid-template-rows: minmax(0, 1fr); }
 .dk .k-title .dk-body { justify-content: center; gap: 30px; } .dk .k-title h1 { margin: 0; max-width: 1080px; font-size: 62px; line-height: 1.08; font-weight: 680; letter-spacing: -.028em; }
 .dk .k-title p { font-size: 27px; color: var(--f-text-2); max-width: 900px; }
-.dk .k-part .dk-body { justify-content: center; } .dk .k-part ol { list-style: none; padding: 0; gap: 8px; }
-.dk .k-part li { padding: 12px 24px; border-left: 5px solid var(--f-line); font-size: 30px; color: var(--f-text-3); }
-.dk .k-part li.on { border-image: var(--f-grad) 1; padding-block: 18px; font-size: 50px; line-height: 1.15; font-weight: 670; letter-spacing: -.02em; color: var(--f-text); }
 
 /* схема: підпис кроку під нею або збоку */
 .dk .k-fig .dk-body { align-items: center; } .dk .k-fig .uk-sf, .dk .k-pic .uk-sf { margin: 0; }
@@ -73,12 +74,6 @@ html.dk-on { overflow: hidden; font-size: 16px; }
 .dk .dense .dk-body { gap: 14px; } .dk .dense .vp-doc div[class*="language-"] pre, .dk .dense .dk-body div[class*="language-"] pre { padding: 13px 0; } .dk .dense .dk-body div[class*="language-"] code { font-size: 15.5px; line-height: 1.4; } .dk .dense .dk-outp { padding: 11px 20px; font-size: 16px; line-height: 1.42; }   /* довгий код із виводом */
 
 /* питання до зали */
-.dk .k-quiz .dk-body { gap: 26px; } .dk .dk-opts { display: grid; gap: 14px; }
-.dk .dk-opt { display: flex; align-items: center; gap: 18px; width: 100%; padding: 17px 24px; text-align: left; font: 500 26px/1.32 var(--vp-font-family-base); color: var(--f-text); border: 2px solid var(--f-line); border-radius: 18px; background: var(--f-surface); cursor: pointer; transition: opacity .25s, border-color .25s; }
-.dk .dk-opt b { flex: none; width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; background: var(--f-surface-2); font-size: 21px; }
-.dk .dk-opt:hover { border-color: var(--f-train); } .dk .rev .dk-opt { opacity: .42; } .dk .rev .dk-opt.picked { opacity: .8; border-color: var(--f-pink); }
-.dk .rev .dk-opt[data-ok] { opacity: 1; border-color: var(--f-out); background: color-mix(in srgb, var(--f-out) 10%, var(--f-surface)); } .dk .rev .dk-opt[data-ok] b { background: var(--f-out); color: var(--f-surface); }
-.dk .dk-why { font-size: 25px; min-height: 72px; }
 
 /* віджети: ті самі, що в лекції, лише більші */
 .dk .k-widget .dk-body { justify-content: center; padding-top: 6px; } .dk .k-widget .uk-sf { margin: 0; } .dk .k-widget .dk-zoom { zoom: var(--z, 1.35); } .dk .k-widget .kl { max-width: 1000px; margin: 0 auto; } .dk .kl .kl-tabs { justify-content: center; }

@@ -1,7 +1,7 @@
 import type { InjectionKey } from 'vue'
 
 export type SlideMeta = { t: string; part: string; kind: string; min: number; max: number }
-export type DeckState = { cur: number; step: number; all: boolean; seen: Record<number, boolean>; reveal: () => void }
+export type DeckState = { cur: number; step: number; all: boolean; seen: Record<number, boolean> }
 /* На весь екран. На телефоні ще й боком: Android повертає екран сам, iPhone такого не дозволяє — там є підказка. */
 export function goFull() {
   document.documentElement.requestFullscreen?.().then(() => {

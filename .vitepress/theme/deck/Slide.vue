@@ -22,13 +22,6 @@ function paint() {
     el.classList.toggle('is-on', !still && !f && on)
   }
 }
-function pick(e: MouseEvent) {
-  const opt = (e.target as HTMLElement).closest('.dk-opt')
-  if (props.kind !== 'quiz' || !opt || !active.value) return
-  root.value?.querySelectorAll('.dk-opt.picked').forEach(o => o.classList.remove('picked'))
-  opt.classList.add('picked')
-  deck.reveal()
-}
 onMounted(() => {
   if (!root.value) return
   parts = Array.from(root.value.querySelectorAll('.dk-body [data-s], .dk-body [data-f]')).map(el => {
@@ -43,8 +36,8 @@ watch([shown, active, () => deck.all], paint, { flush: 'post' })
 
 <template>
   <section :id="`s${n}`" ref="root" class="dk-cell" :class="{ cur: active }" :aria-hidden="!active && !deck.all" :aria-label="t">
-    <div class="dk-slide" :class="[`k-${kind}`, { side, dense, rev: kind === 'quiz' && shown > 0 }]" @click="pick">
-      <header v-if="kind !== 'title' && kind !== 'part'"><p>{{ part }}</p><h2>{{ t }}</h2></header>
+    <div class="dk-slide" :class="[`k-${kind}`, { side, dense }]">
+      <header v-if="kind !== 'title'"><p>{{ part }}</p><h2>{{ t }}</h2></header>
       <div class="dk-body vp-doc" :style="w ? { '--w': `${w}px` } : undefined">
         <slot v-if="live" />
         <p v-else class="dk-later">Інтерактивна схема</p>
