@@ -66,7 +66,7 @@ html.dk-on { overflow: hidden; font-size: 16px; }
 .dk .vp-doc table { display: table; width: 100%; margin: 0; font-size: 24px; line-height: 1.32; border-collapse: collapse; overflow: visible; }
 .dk .vp-doc tr, .dk .vp-doc tr:nth-child(2n) { background: none; border: 0; } .dk .vp-doc th { padding: 10px 14px; border: 0; border-bottom: 2px solid var(--f-text-2); background: none; text-align: left; font-size: 18px; font-weight: 650; color: var(--f-text-2); }
 .dk .vp-doc td { font-size: inherit; line-height: inherit; padding: 11px 14px; border: 0; border-bottom: 1px solid var(--f-line); } .dk .vp-doc td:first-child { font-weight: 640; }
-.dk .dk-small table { font-size: 21px; } .dk .dk-small td { padding: 8px 12px; } .dk .dk-small ul { font-size: 21px; gap: 9px; }
+.dk .dk-small table { font-size: 21px; } .dk .dk-small td { padding: 8px 12px; } .dk .dk-small ul { font-size: 21px; gap: 9px; } .dk .dk-small ul + .dk-note { margin-top: 16px; }
 .dk .vp-doc div[class*="language-"] { margin: 0; border-radius: 16px; } .dk .vp-doc div[class*="language-"] pre { padding: 18px 0; overflow: visible; } .dk .vp-doc div[class*="language-"] code { padding: 0 24px; font-size: 18px; line-height: 1.55; } .dk .vp-doc div[class*="language-"] .lang, .dk .vp-doc div[class*="language-"] button.copy, .dk .vp-doc .line-numbers-wrapper { display: none; }
 .dk .vp-doc .line-numbers-mode { padding-left: 0; }
 .dk .dk-outp { margin: 0; padding: 16px 22px; border-radius: 16px; border: 1px solid var(--f-line); border-left: 5px solid var(--f-out); background: var(--f-surface); font: 500 19px/1.55 var(--vp-font-family-mono); white-space: pre-wrap; }
