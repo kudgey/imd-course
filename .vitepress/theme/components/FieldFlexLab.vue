@@ -74,3 +74,9 @@ const bestSsd = best('mse', -1), bestDice = best('dice', 1), bestTre = best('mea
 .ff-out .info { border-left-color: var(--f-enc); } .ff-out .ok { border-left-color: var(--f-out); } .ff-out .bad { border-left-color: var(--f-pink); } .ff-out .mm { border-left-color: var(--f-train); }
 @media (max-width: 640px) { .ff .dg text { font-size: 25px; } .ff-out { grid-template-columns: 1fr 1fr; gap: 6px; } .ff-out div { padding: 8px 10px; font-size: 13.5px; } .ff-ctl { gap: 8px; } .ff-ctl span { min-width: 76px; max-width: 76px; } }
 </style>
+
+<style>
+/* на екрані показу: числа праворуч, щоб усе вмістилося по висоті */
+.dk-zoom .ff { display: grid; grid-template-columns: minmax(0, 1fr) 200px; gap: 0 16px; align-items: center; }
+.dk-zoom .ff .ff-ctl { grid-area: 2 / 1; } .dk-zoom .ff .ff-out { grid-area: 1 / 2 / 3 / 3; grid-template-columns: 1fr; margin: 0; }
+</style>

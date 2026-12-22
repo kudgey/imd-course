@@ -10,6 +10,8 @@ const thr = ref(50)
 const t = computed(() => thr.value / 100)
 const found = computed(() => conf.reduce((s, c, i) => s + (c >= t.value ? hit[i] : 0), 0))
 const alarms = computed(() => conf.reduce((s, c, i) => s + (c >= t.value ? 1 - hit[i] : 0), 0))
+/* 1 поліп, 2–4 поліпи, 5 поліпів */
+const polyps = (v: number) => { const d = v % 10, h = v % 100; return d === 1 && h !== 11 ? 'поліп' : d > 1 && d < 5 && (h < 12 || h > 14) ? 'поліпи' : 'поліпів' }
 const uk = (v: number, d = 2) => v.toFixed(d).replace('.', ',')
 const frames = computed(() => data.frames.map(f => {
   const boxes = f.pred.filter(p => p[4] >= t.value).map(([a, b, c, d, , h]) => ({ x: a, y: b, w: c - a, h: d - b, ok: h === 1 }))
@@ -42,7 +44,7 @@ const frames = computed(() => data.frames.map(f => {
       <input v-model.number="thr" type="range" min="5" max="95" step="5" aria-label="Поріг упевненості детектора" /></label>
     <div class="pt-out">
       <div class="ok"><b>{{ found }} з {{ data.polyps }}</b>поліпів знайдено на всіх {{ data.n }} кадрах</div>
-      <div class="miss"><b>{{ data.polyps - found }}</b>поліпів пропущено</div>
+      <div class="miss"><b>{{ data.polyps - found }}</b>{{ polyps(data.polyps - found) }} пропущено</div>
       <div class="bad"><b>{{ uk(alarms / data.n) }}</b>хибної тривоги на кадр у середньому</div>
     </div>
   </div>

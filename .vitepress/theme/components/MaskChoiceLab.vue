@@ -10,6 +10,8 @@ const tidy = ref(false)
 const row = computed(() => rows[k.value])
 const now = computed(() => (tidy.value ? row.value.clean : row.value.raw))
 const n = (v: number, d: number) => v.toFixed(d).replace('.', ',').replace('-', '−')
+/* 1 частина, 2–4 частини, 5 частин */
+const parts = computed(() => { const v = now.value.n, d = v % 10, h = v % 100; return d === 1 && h !== 11 ? 'окрема частина' : d > 1 && d < 5 && (h < 12 || h > 14) ? 'окремі частини' : 'окремих частин' })
 const err = computed(() => {
   const e = now.value.cm2 - data.cm2
   return `${e < 0 ? '−' : '+'}${n(Math.abs(e), 1)} см²`
@@ -20,7 +22,7 @@ const err = computed(() => {
   <div class="uk-sf mc">
     <div class="mc-top">
       <div class="dg-wrap">
-        <svg class="dg narrow" viewBox="0 0 256 256" role="img" :aria-label="`Поріг ${n(row.t, 2)}: окремих частин ${now.n}, Dice ${n(now.dice, 3)}, HD95 ${n(now.hd, 1)} мм`">
+        <svg class="dg narrow" viewBox="0 0 256 256" role="img" :aria-label="`Поріг ${n(row.t, 2)}: ${now.n} ${parts}, Dice ${n(now.dice, 3)}, HD95 ${n(now.hd, 1)} мм`">
           <path :d="now.d" class="fill-out" fill-opacity=".4" fill-rule="evenodd" />
           <path :d="data.ref" class="ln enc" />
         </svg>
@@ -33,12 +35,12 @@ const err = computed(() => {
           <div class="d"><b>{{ n(now.dice, 3) }}</b>Dice</div>
           <div class="h"><b>{{ n(now.hd, 1) }} мм</b>HD95</div>
           <div class="a"><b>{{ err }}</b>похибка площі, еталон {{ n(data.cm2, 1) }}&nbsp;см²</div>
-          <div class="n"><b>{{ now.n }}</b>окремих частин, а легень дві</div>
+          <div class="n"><b>{{ now.n }}</b>{{ parts }}, а легень дві</div>
         </div>
       </div>
     </div>
-    <p class="mc-all">Середнє по 37 валідаційних знімках: Dice <b>{{ n(now.mDice, 4) }}</b>, HD95 <b>{{ n(now.mHd, 1) }} мм</b></p>
-    <p class="mc-key"><i class="r" />межа еталона<i class="m" />маска моделі<span class="mc-src">Контур еталона: SCR, CC BY 4.0</span></p>
+    <div class="mc-all">Середнє по 37 валідаційних знімках: Dice <b>{{ n(now.mDice, 4) }}</b>, HD95 <b>{{ n(now.mHd, 1) }} мм</b></div>
+    <div class="mc-key"><i class="r" />межа еталона<i class="m" />маска моделі<span class="mc-src">Контур еталона: SCR, CC BY 4.0</span></div>
   </div>
 </template>
 

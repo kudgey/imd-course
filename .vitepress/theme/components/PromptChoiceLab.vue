@@ -58,7 +58,7 @@ const path = (m: string) => 'M' + row(m).bad.map((v, i) => `${X(D[i]).toFixed(1)
       <div v-for="m in ['SAM', 'MedSAM']" :key="m" :class="m.toLowerCase()">
         <b>{{ m }}: {{ n(row(m).bad[k], 0) }} %</b>масок на переробку; медіана Dice {{ n(row(m).med[k], 3) }}</div>
     </div>
-    <p class="pc-note">44 легені на 22 знімках Montgomery. Рамка й точки — з ручної маски, потім їх навмисно зіпсовано. Точку читали в режимі «одна маска». На переробку — маски з Dice, нижчим за 0,8.</p>
+    <p class="pc-note">44 легені на 22 знімках Montgomery. Рамка й точки — з ручної маски, потім їх навмисно зіпсовано. Точку читали в режимі «одна маска». На переробку — маски з Dice, нижчим за 0,8. MedSAM — рання версія, яскравості розтягнуто від 0 до 1.</p>
   </div>
 </template>
 
@@ -79,4 +79,11 @@ const path = (m: string) => 'M' + row(m).bad.map((v, i) => `${X(D[i]).toFixed(1)
   .pc .dg text { font-size: 25px; } .pc-ctl { display: block; } .pc-ctl input { width: 100%; margin: 0; }
   .pc-out { grid-template-columns: 1fr; gap: 6px; }
 }
+</style>
+
+<style>
+/* на екрані показу: числа праворуч, щоб усе вмістилося по висоті */
+.dk-zoom .pc { display: grid; grid-template-columns: minmax(0, 1fr) 216px; gap: 0 18px; align-items: center; }
+.dk-zoom .pc .pc-kind, .dk-zoom .pc .pc-note { grid-column: 1 / -1; } .dk-zoom .pc .dg-wrap { grid-column: 1; } .dk-zoom .pc .pc-ctl { grid-column: 1; }
+.dk-zoom .pc .pc-out { grid-column: 2; grid-row: 2 / span 2; grid-template-columns: 1fr; margin: 0; } .dk-zoom .pc .pc-note { font-size: 13.5px; line-height: 1.4; }
 </style>

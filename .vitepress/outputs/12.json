@@ -2,22 +2,29 @@
  "153ec5a0a3c9": {
   "out": "модель             val    тест   тест − ResNet-18 [95 % інтервал]\nResNet-18          0.918  0.883\nViT-Ti 224         0.924  0.861  -0.022 [-0.060; +0.019]\nViT-Ti 128         0.908  0.851  -0.032 [-0.076; +0.008]\nручні ознаки       0.831  0.766  -0.117 [-0.188; -0.048]\nViT-Ti 128 з нуля  0.734  0.679  -0.205 [-0.284; -0.126]\nViT-Ti 128: з нуля − готові ваги  -0.172 [-0.250; -0.095]\nViT-Ti 128 з нуля − ручні ознаки  -0.088 [-0.160; -0.017]\n",
   "python": "3.14.0",
-  "ran": "2026-12-21",
-  "sec": 12.4,
+  "ran": "2026-12-22",
+  "sec": 7.2,
+  "status": "ok"
+ },
+ "2c0fafb6de89": {
+  "out": "vision_encoder    89670912 ваг, змінилося 0\nprompt_encoder        6476 ваг, змінилося 0\nmask_decoder       4058340 ваг, змінилося 3388419\n",
+  "python": "3.14.0",
+  "ran": "2026-12-22",
+  "sec": 6.3,
   "status": "ok"
  },
  "56c838a8556f": {
   "out": "№  AUC    пара описів (638 знімків розробки)\n1  0.742  tuberculosis / no tuberculosis\n2  0.841  chest X-ray with tuberculosis / normal chest X-ray\n3  0.573  abnormal chest X-ray / normal chest X-ray\n4  0.818  this is a photo of pulmonary tuberculosis / this is a photo of normal lungs\n5  0.811  chest radiograph with upper lobe cavitation / chest radiograph, no findings\nтест: пара 2 — 0.792, лінійний зонд — 0.870\n",
   "python": "3.14.0",
-  "ran": "2026-12-21",
-  "sec": 17.5,
+  "ran": "2026-12-22",
+  "sec": 8.9,
   "status": "ok"
  },
  "fdc72712be0b": {
   "out": "оцінки S: [0 4 2] [4 0 2] [2 2 4]\nваги W:  [0.09 0.67 0.24] [0.67 0.09 0.24] [0.21 0.21 0.58]\nнові значення W·V: [6.1 3.8 6.3]\nперший рядок без ділення на √d: [0.02 0.87 0.12]\n",
   "python": "3.14.0",
-  "ran": "2026-12-21",
-  "sec": 0.2,
+  "ran": "2026-12-22",
+  "sec": 0.1,
   "status": "ok"
  }
 }
