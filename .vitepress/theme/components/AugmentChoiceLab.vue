@@ -94,5 +94,8 @@ const frame = computed(() => row.value.angle ? [row.value.angle > 15 ? 'bad' : '
 .ac-out div { padding: 10px 14px; border: 1px solid var(--f-line); border-left-width: 4px; border-radius: 12px; font-size: 14.5px; line-height: 1.4; color: var(--f-text-2); background: var(--f-surface); }
 .ac-out i { display: block; font-style: normal; } .ac-out b { display: block; font-size: 19px; color: var(--f-text); font-variant-numeric: tabular-nums; }
 .ac-out .ok { border-left-color: var(--f-out); } .ac-out .bad { border-left-color: var(--f-pink); } .ac-out .warn { border-left-color: var(--f-unc); }
+/* показ на весь екран: знімки ліворуч, керування й три відповіді праворуч */
+:global(.dk-zoom .ac) { display: grid; grid-template-columns: 660px minmax(0, 1fr); grid-template-rows: auto auto 1fr; gap: 0 20px; align-items: start; }
+:global(.dk-zoom .ac .ac-pics) { grid-row: 1 / 4; } :global(.dk-zoom .ac .ac-out) { grid-template-columns: 1fr; gap: 8px; } :global(.dk-zoom .ac .ac-ctl) { margin-top: 0; }
 @media (max-width: 640px) { .ac-pics { grid-template-columns: 1fr; } .ac-src { display: none; } .ac-out { grid-template-columns: 1fr; gap: 6px; } }
 </style>

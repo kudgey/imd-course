@@ -48,6 +48,7 @@ const L = (v: number) => (v - 0.7) / 0.3 * 300
 .rv-bg { fill: color-mix(in srgb, var(--f-text) 8%, transparent); }
 .rv g rect, .rv g text { transition: opacity .15s, width .2s; }
 .rv g.dim rect, .rv g.dim text { opacity: .5; }
+:global(.dk-zoom .rv .dg-wrap) { width: 100%; max-width: 940px; margin: 0 auto; }
 .rv-ctl { display: flex; align-items: center; gap: 16px; margin-top: 12px; font-size: 16px; }
 .rv-ctl span { min-width: 150px; } .rv-ctl b { font-family: var(--vp-font-family-mono); }
 .rv-ctl input { flex: 1; min-width: 0; height: 40px; accent-color: var(--f-train); }

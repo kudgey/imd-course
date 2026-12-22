@@ -4,7 +4,7 @@
    стиснутим) вантажиться одразу; уся серія в чотири рази грубішій сітці (≈ 2,4 МБ) — лише коли читач гортає
    зрізи або міняє площину. Частки чорного й білого — за точною гістограмою еталонного зрізу. */
 import { computed, onMounted, ref, shallowRef, watch } from 'vue'
-import { withBase } from 'vitepress'
+import { useData, withBase } from 'vitepress'
 import data from '../../data/lec03_window.json'
 
 type Plane = 'axial' | 'coronal' | 'sagittal'
@@ -16,6 +16,7 @@ const tissues = data.tissues as { name: string; hu: number }[]
 const hist = data.hist as number[]
 const K = data.k_ref as number
 
+const deck = useData().frontmatter.value.layout === 'deck'   // показ на весь екран: без другорядного
 const c = ref(-600), w = ref(1600)
 const plane = ref<Plane>('axial')
 const pos = ref<Record<Plane, number>>({ axial: K, coronal: Math.round(data.nodule[1] / data.step), sagittal: Math.round(data.nodule[0] / data.step) })
@@ -146,9 +147,9 @@ const bars = (() => {
       <div class="gap"><b>{{ gap }} із 255</b>рівнів сірого між жиром і м’язом</div>
     </div>
 
-    <p class="cw-note">Відсотки — від пікселів зрізу {{ K }} без порожніх кутів кадру.</p>
+    <p v-if="!deck" class="cw-note">Відсотки — від пікселів зрізу {{ K }} без порожніх кутів кадру.</p>
 
-    <details class="cw-more">
+    <details v-if="!deck" class="cw-more">
       <summary>Погортати всю серію</summary>
       <div class="cw-row">
         <button v-for="[id, name] in PLANES" :key="id" type="button" class="sf-btn" :class="{ on: plane === id }" @click="choose(id)">{{ name }}</button>
@@ -182,6 +183,9 @@ const bars = (() => {
 .cw-out .black { border-left-color: var(--f-text); } .cw-out .white { border-left-color: var(--f-line); } .cw-out .gap { border-left-color: var(--f-train); }
 .cw-more { margin-top: 12px; font-size: 15px; } .cw-more summary { cursor: pointer; font-weight: 600; }
 .cw-more p, .cw-note { margin: 8px 0 0; font-size: 14.5px; line-height: 1.45; color: var(--f-text-2); }
+/* у показі на весь екран графік і ручки мають вміститися разом */
+:global(.dk-zoom .cw-grid) { grid-template-columns: 290px 480px; justify-content: center; gap: 60px; }
+:global(.dk-zoom .cw-ctl input) { height: 30px; }
 @media (max-width: 640px) {
   .cw-grid { grid-template-columns: 1fr; } .cw .dg text.sm { font-size: 15px; }
   .cw-out { grid-template-columns: 1fr; gap: 6px; } .cw-out b { display: inline; margin-right: 8px; } .cw-ctl span { min-width: 112px; }
