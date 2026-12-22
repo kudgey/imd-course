@@ -70,6 +70,7 @@ html.dk-on { overflow: hidden; font-size: 16px; }
 .dk .vp-doc div[class*="language-"] { margin: 0; border-radius: 16px; } .dk .vp-doc div[class*="language-"] pre { padding: 18px 0; overflow: visible; } .dk .vp-doc div[class*="language-"] code { padding: 0 24px; font-size: 18px; line-height: 1.55; } .dk .vp-doc div[class*="language-"] .lang, .dk .vp-doc div[class*="language-"] button.copy, .dk .vp-doc .line-numbers-wrapper { display: none; }
 .dk .vp-doc .line-numbers-mode { padding-left: 0; }
 .dk .dk-outp { margin: 0; padding: 16px 22px; border-radius: 16px; border: 1px solid var(--f-line); border-left: 5px solid var(--f-out); background: var(--f-surface); font: 500 19px/1.55 var(--vp-font-family-mono); white-space: pre-wrap; }
+.dk .dense .dk-body { gap: 14px; } .dk .dense .vp-doc div[class*="language-"] pre, .dk .dense .dk-body div[class*="language-"] pre { padding: 13px 0; } .dk .dense .dk-body div[class*="language-"] code { font-size: 15.5px; line-height: 1.4; } .dk .dense .dk-outp { padding: 11px 20px; font-size: 16px; line-height: 1.42; }   /* довгий код із виводом */
 
 /* питання до зали */
 .dk .k-quiz .dk-body { gap: 26px; } .dk .dk-opts { display: grid; gap: 14px; }

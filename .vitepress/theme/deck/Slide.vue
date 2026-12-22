@@ -5,7 +5,7 @@
 import { computed, inject, onMounted, ref, watch } from 'vue'
 import { deckKey } from './state'
 
-const props = defineProps<{ n: number; total: number; kind: string; t: string; part?: string; steps?: number; lazy?: boolean; side?: boolean; w?: number }>()
+const props = defineProps<{ n: number; total: number; kind: string; t: string; part?: string; steps?: number; lazy?: boolean; side?: boolean; w?: number; dense?: boolean }>()
 const deck = inject(deckKey)!
 const root = ref<HTMLElement | null>(null)
 const caps = ref<string[]>([])
@@ -43,7 +43,7 @@ watch([shown, active, () => deck.all], paint, { flush: 'post' })
 
 <template>
   <section :id="`s${n}`" ref="root" class="dk-cell" :class="{ cur: active }" :aria-hidden="!active && !deck.all" :aria-label="t">
-    <div class="dk-slide" :class="[`k-${kind}`, { side, rev: kind === 'quiz' && shown > 0 }]" @click="pick">
+    <div class="dk-slide" :class="[`k-${kind}`, { side, dense, rev: kind === 'quiz' && shown > 0 }]" @click="pick">
       <header v-if="kind !== 'title' && kind !== 'part'"><p>{{ part }}</p><h2>{{ t }}</h2></header>
       <div class="dk-body vp-doc" :style="w ? { '--w': `${w}px` } : undefined">
         <slot v-if="live" />
