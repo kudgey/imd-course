@@ -29,6 +29,7 @@ const kind = (i: number) => i < found.value ? 'hit' : i < sick.value ? 'miss' : 
       <label><span>Хворих: <b>{{ shares[pi] }} %</b></span>
         <input v-model.number="pi" type="range" min="0" :max="shares.length - 1" step="1" aria-label="Частка хворих серед обстежених" :aria-valuetext="`${shares[pi]} %`" /></label>
     </div>
+    <div class="cw-main">
     <div class="dg-wrap">
       <svg class="dg narrow" viewBox="0 0 760 310" role="img" :aria-label="`Тисяча людей, хворих ${sick}: знайдено ${found}, пропущено ${missed}, даремно потривожено ${alarms}`">
         <circle v-for="(s, i) in spots" :key="i" :cx="s.x" :cy="s.y" r="5.4" :class="kind(i)" />
@@ -40,8 +41,9 @@ const kind = (i: number) => i < found.value ? 'hit' : i < sick.value ? 'miss' : 
       <div class="alarm"><b>{{ alarms }}</b>здорових потривожено даремно</div>
       <div class="calm"><b>{{ well - alarms }}</b>здорових не чіпали</div>
     </div>
-    <p class="cw-sum">Зі ста викликаних на аналіз справді хворі приблизно <b>{{ ppv }}</b>.</p>
-    <p class="cw-note">Тисяча уявних людей. Частки помилок узято з валідаційної частини: 50 хворих і 49 здорових.</p>
+    </div>
+    <div class="cw-sum">Зі ста викликаних на аналіз справді хворі приблизно <b>{{ ppv }}</b>.</div>
+    <div class="cw-note">Тисяча уявних людей. Частки помилок узято з валідаційної частини: 50 хворих і 49 здорових.</div>
   </div>
 </template>
 
@@ -59,5 +61,7 @@ circle.hit { fill: var(--f-out); } circle.miss { fill: var(--f-pink); } circle.a
 .cw-out .calm { border-left-color: color-mix(in srgb, var(--f-enc) 30%, transparent); }
 .cw-sum { margin: 12px 0 0; font-size: 17px; color: var(--f-text); } .cw-sum b { font-variant-numeric: tabular-nums; }
 .cw-note { margin: 4px 0 0; font-size: 14px; line-height: 1.45; color: var(--f-text-2); }
+.cw { container-type: inline-size; }
+@container (min-width: 900px) { .cw-main { display: grid; grid-template-columns: minmax(0, 2.9fr) minmax(0, 1fr); gap: 14px; align-items: stretch; } .cw-main .dg-wrap { display: flex; align-items: center; } .cw-main .cw-out { grid-template-columns: 1fr; margin: 0; } .cw-main .cw-out div { font-size: 16px; } .cw-out b { font-size: 24px; } }
 @media (max-width: 640px) { .cw-ctl { grid-template-columns: 1fr; } .cw-out { grid-template-columns: 1fr; gap: 6px; } .cw-out b { display: inline; margin-right: 8px; } }
 </style>

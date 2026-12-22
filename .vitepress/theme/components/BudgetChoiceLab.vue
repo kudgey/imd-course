@@ -31,6 +31,7 @@ const label = computed(() => `${rule.value}, ${view.value.n} міток: кра�
     </div>
     <label class="bc-ctl"><span>Бюджет: <b>{{ view.n }} міток</b></span>
       <input v-model.number="k" type="range" min="1" max="15" step="1" aria-label="Скільки міток поставить лікар" /></label>
+    <div class="bc-main">
     <div class="dg-wrap">
       <svg class="dg narrow" viewBox="0 0 760 236" role="img" :aria-label="label">
         <text x="478" y="22" class="r">випадковий вибір кращий</text>
@@ -42,13 +43,14 @@ const label = computed(() => `${rule.value}, ${view.value.n} міток: кра�
         <text v-for="t in [-0.2, -0.1, 0, 0.1]" :key="t" :x="X(t)" y="230" class="c">{{ sg(t).replace(/0+$/, '').replace(/,$/, '') }}</text>
       </svg>
     </div>
-    <p class="bc-key">Валідаційна AUC, щоразу ті самі 128 знімків. Точка — один повтор із 20: різниця з випадковим вибором. Трикутник — середнє, смуга — його 95 % інтервал.</p>
     <div class="bc-out">
       <div><span>AUC за правилом</span><b>{{ f(view.a) }}</b></div>
       <div><span>AUC навмання</span><b>{{ f(view.b) }}</b></div>
       <div><span>різниця {{ sg(view.mean) }}, інтервал</span><b>{{ sg(view.lo) }} … {{ sg(view.hi) }}</b></div>
       <div><span>правило краще</span><b>у {{ view.win }} з 20</b></div>
     </div>
+    </div>
+    <div class="bc-key">Валідаційна AUC, щоразу ті самі 128 знімків. Точка — один повтор із 20: різниця з випадковим вибором. Трикутник — середнє, смуга — його 95 % інтервал.</div>
   </div>
 </template>
 
@@ -66,5 +68,7 @@ circle.win { fill: var(--f-enc); } circle.lose { fill: var(--f-pink); } circle.t
 .bc-out > div { padding: 8px 14px; border: 1px solid var(--f-line); border-radius: 12px; background: var(--f-surface); }
 .bc-out span { display: block; font-size: 14px; color: var(--f-text-2); }
 .bc-out b { font-size: 19px; color: var(--f-text); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bc { container-type: inline-size; } .bc-out { margin-top: 10px; }
+@container (min-width: 900px) { .bc-main { display: grid; grid-template-columns: minmax(0, 2.6fr) minmax(0, 1fr); gap: 16px; align-items: stretch; } .bc-main .dg-wrap { display: flex; align-items: center; } .bc-main .bc-out { grid-template-columns: 1fr; margin: 0; } }
 @media (max-width: 640px) { .bc .dg text { font-size: 28px; } .bc-out { grid-template-columns: 1fr 1fr; gap: 6px; } .bc-out b { font-size: 16.5px; } .bc-ctl { flex-wrap: wrap; gap: 0; } .bc-ctl input { flex: 1 1 100%; } }
 </style>

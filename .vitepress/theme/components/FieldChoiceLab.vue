@@ -47,7 +47,8 @@ const label = computed(() => `${cur.value.name}: ` + rows.value.map(r => `${r.na
     <div class="fc-pick" role="group" aria-label="Поле, яке додають до знімка">
       <button v-for="f in fields" :key="f.key" type="button" class="sf-btn" :class="{ on: pick === f.key }" :aria-pressed="pick === f.key" @click="pick = f.key">{{ f.name }}</button>
     </div>
-    <p class="fc-when">Поле відоме <b>{{ cur.when }}</b>. AUC на всіх 638 знімках: лише знімок {{ num(all[5], 4) }}, разом із полем {{ num(all[6], 4) }}. Вище від нуля інтервал лежить у {{ all[4] }} з 10 повторів; показано перший.</p>
+    <div class="fc-when">Поле відоме <b>{{ cur.when }}</b>. AUC на всіх 638 знімках: лише знімок {{ num(all[5], 4) }}, разом із полем {{ num(all[6], 4) }}. Вище від нуля інтервал лежить у {{ all[4] }} з 10 повторів; показано перший.</div>
+    <div class="fc-main">
     <div class="dg-wrap">
       <svg class="dg narrow" viewBox="0 0 760 292" role="img" :aria-label="label">
         <line :x1="X0" y1="14" :x2="X0" y2="258" class="zero" />
@@ -63,11 +64,14 @@ const label = computed(() => `${cur.value.name}: ` + rows.value.map(r => `${r.na
         </g>
       </svg>
     </div>
+    <div class="fc-side">
     <div class="fc-ask"><span>Додати це поле до моделі?</span>
       <button type="button" class="sf-btn" :class="{ on: take === true }" @click="take = true">Беру</button>
       <button type="button" class="sf-btn" :class="{ on: take === false }" @click="take = false">Не беру</button></div>
-    <p class="fc-out" aria-live="polite">{{ take === null ? 'Праворуч — приріст AUC, відрізок — його 95 % інтервал. Рожевий відрізок містить нуль, зелений — ні.' : verdict[pick][take ? 0 : 1] }}</p>
-    <p class="fc-when">Вибір найкращого з п’яти полів на тих самих знімках — теж підглядання: обране поле перевіряють на нових.</p>
+    <div class="fc-out" aria-live="polite">{{ take === null ? 'Праворуч — приріст AUC, відрізок — його 95 % інтервал. Рожевий відрізок містить нуль, зелений — ні.' : verdict[pick][take ? 0 : 1] }}</div>
+    <div class="fc-when">Вибір найкращого з п’яти полів на тих самих знімках — теж підглядання: обране поле перевіряють на нових.</div>
+    </div>
+    </div>
   </div>
 </template>
 
@@ -80,5 +84,7 @@ const label = computed(() => `${cur.value.name}: ` + rows.value.map(r => `${r.na
 .pt { fill: var(--f-out); stroke: var(--f-surface); stroke-width: 2; } .pt.hit { fill: var(--f-pink); }
 .fc-ask { margin-top: 12px; font-size: 16px; font-weight: 600; } .fc-ask span { margin-right: 6px; }
 .fc-out { min-height: 5em; margin: 10px 0 0; padding: 10px 14px; border: 1px solid var(--f-line); border-left: 4px solid var(--f-train); border-radius: 12px; font-size: 15px; line-height: 1.55; background: var(--f-surface); }
+.fc { container-type: inline-size; }
+@container (min-width: 900px) { .fc-main { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 18px; align-items: center; } .fc-side .fc-ask { margin-top: 0; } }
 @media (max-width: 640px) { .fc .dg text { font-size: 24px; } .fc .sf-btn { font-size: 14px; } .fc-out { min-height: 9em; } }
 </style>
