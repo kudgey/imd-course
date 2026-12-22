@@ -41,6 +41,7 @@
 }
 .uk-sf svg.dg { display: block; width: 100%; height: auto; min-width: 620px; font-family: var(--vp-font-family-base); }
 .uk-sf svg.dg.narrow { min-width: 0; }
+.uk-sf input[type='range'], .uk-sf input[type='checkbox'] { accent-color: var(--f-train); }
 .dg text { fill: var(--f-text); font-size: 14px; }
 .dg text.sm { font-size: 13px; fill: var(--f-text-2); } .dg text.lg { font-size: 16px; } .dg text.xl { font-size: 20px; font-weight: 660; }
 .dg text.b { font-weight: 640; } .dg text.mono { font-family: var(--vp-font-family-mono); font-size: 13px; }
