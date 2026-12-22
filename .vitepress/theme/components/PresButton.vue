@@ -3,6 +3,7 @@
    Перехід усередині сайту не скидає повноекранний режим, тож вмикаємо його тут, за кліком. */
 import { computed } from 'vue'
 import { useData, useRouter, withBase } from 'vitepress'
+import { goFull } from '../deck/state'
 
 defineProps<{ float?: boolean }>()
 const { page, theme } = useData()
@@ -14,7 +15,7 @@ const url = computed(() => withBase(`/slides/${n.value}`))
 function open(e: MouseEvent) {
   if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return     // нова вкладка — звичайне посилання
   e.preventDefault()
-  document.documentElement.requestFullscreen?.().catch(() => {})
+  goFull()
   router.go(url.value)
 }
 </script>

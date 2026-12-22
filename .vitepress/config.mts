@@ -19,7 +19,25 @@ const published = course.blocks
 // Лекції, для яких є повноекранний показ (slides/NN.md): на їхніх сторінках стоїть кнопка «Презентація».
 const slides = published.filter(n => existsSync(`${root}slides/${n}.md`))
 
+// Екран показу (/slides/NN) — завжди 1280 × 720 і лише масштабується. Мобільні правила віджетів і схем
+// дивляться на ширину телефона й перебудовували б його, тож усередині показу (html.dk-on) вони не діють.
+// :where() не додає ваги селектору, тому на звичайних сторінках нічого не змінюється.
+const deckKeepsLayout = {
+  postcssPlugin: 'deck-keeps-layout',
+  Once(css: any) {
+    const file = css.source?.input.file || ''
+    if (!file.includes('/theme/') || file.includes('node_modules') || file.includes('/deck/')) return
+    css.walkAtRules('media', (at: any) => {
+      if (!/max-width:\s*[1-7]?\d\dpx/.test(at.params)) return
+      at.walkRules((r: any) => {
+        r.selectors = r.selectors.map((s: string) => /^(html|:root|\.dark)\b/.test(s) ? s : `:where(html:not(.dk-on)) ${s}`)
+      })
+    })
+  },
+}
+
 export default defineConfig({
+  vite: { css: { postcss: { plugins: [deckKeepsLayout] } } },
   title: course.short,
   description: `Магістерський курс «${course.title}». КПІ ім. Ігоря Сікорського.`,
   lang: 'uk-UA',

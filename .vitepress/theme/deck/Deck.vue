@@ -5,7 +5,7 @@
 import { computed, onBeforeUnmount, onMounted, provide, reactive, ref, watch } from 'vue'
 import { Content, useData, useRouter, withBase } from 'vitepress'
 import FigDefs from '../components/FigDefs.vue'
-import { deckKey, type SlideMeta } from './state'
+import { deckKey, goFull, type SlideMeta } from './state'
 import './deck.css'
 
 const { frontmatter, isDark } = useData()
@@ -15,7 +15,7 @@ const total = computed(() => meta.value.length)
 const st = reactive({ cur: 1, step: 0, all: false, seen: { 1: true } as Record<number, boolean>, reveal: () => { if (st.step < now.value.max) st.step++ } })
 provide(deckKey, st)
 const now = computed(() => meta.value[st.cur - 1] || { t: '', part: '', kind: '', min: 0, max: 0 })
-const scale = ref(1), over = ref(false), black = ref(false), full = ref(false), idle = ref(false), print = ref(false), ready = ref(false)
+const scale = ref(1), over = ref(false), black = ref(false), full = ref(false), idle = ref(false), print = ref(false), ready = ref(false), canFull = ref(true)
 const partsList = computed(() => {
   const r: { t: string; from: number }[] = []
   meta.value.forEach((m, i) => { if (m.part && r[r.length - 1]?.t !== m.part) r.push({ t: m.part, from: i + 1 }) })
@@ -37,7 +37,7 @@ function overview(v = !over.value) {
 }
 function screen() {
   if (document.fullscreenElement) document.exitFullscreen()
-  else document.documentElement.requestFullscreen?.().catch(() => {})
+  else goFull()
 }
 function leave() {
   if (document.fullscreenElement) document.exitFullscreen()
@@ -67,28 +67,31 @@ function pickCell(e: MouseEvent) {
   const cell = (e.target as HTMLElement).closest('.dk-cell')
   if (cell) { e.preventDefault(); e.stopPropagation(); overview(false); to(Number(cell.id.slice(1))) }
 }
-let timer: ReturnType<typeof setTimeout>, x0 = 0, y0 = 0
+let timer: ReturnType<typeof setTimeout>, x0 = 0, y0 = 0, pinch = false
 function wake() { idle.value = false; clearTimeout(timer); timer = setTimeout(() => { idle.value = true }, 2500) }
+/* миша будить кнопки рухом, палець — дотиком; після самого натискання, щоб не влучити в кнопку, якої ще не видно */
+function hover(e: PointerEvent) { if (e.pointerType === 'mouse') wake() }
 function fit() { scale.value = Math.min(innerWidth / 1280, innerHeight / 720) }
 function onFull() { full.value = !!document.fullscreenElement }
-function down(e: TouchEvent) { x0 = e.changedTouches[0].clientX; y0 = e.changedTouches[0].clientY }
+function down(e: TouchEvent) { pinch = e.touches.length > 1; x0 = e.changedTouches[0].clientX; y0 = e.changedTouches[0].clientY }
 function up(e: TouchEvent) {
   const t = e.target as HTMLElement, dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0
+  if (pinch || (visualViewport?.scale || 1) > 1.05) return          // два пальці або збільшений екран: це не гортання
   if (over.value || t.closest('input, canvas, .dk-scroll') || Math.abs(dx) < 50 || Math.abs(dx) < 1.5 * Math.abs(dy)) return
   dx < 0 ? next() : prev()
 }
 const before = () => { print.value = true }, after = () => { print.value = false }
 onMounted(() => {
   const n = Number(/^#s(\d+)$/.exec(location.hash)?.[1] || 1)
-  to(n); fit(); wake(); onFull(); ready.value = true
+  to(n); fit(); wake(); onFull(); ready.value = true; canFull.value = !!document.fullscreenEnabled
   // решта рисунків — наперед: на лекції екран не має чекати мережі
   setTimeout(() => document.querySelectorAll<HTMLImageElement>('.dk img[loading="lazy"]').forEach(i => { i.loading = 'eager' }), 800)
-  addEventListener('keydown', key); addEventListener('resize', fit); addEventListener('mousemove', wake)
+  addEventListener('keydown', key); addEventListener('resize', fit); addEventListener('pointermove', hover); addEventListener('click', wake)
   addEventListener('beforeprint', before); addEventListener('afterprint', after); document.addEventListener('fullscreenchange', onFull)
   document.documentElement.classList.add('dk-on')
 })
 onBeforeUnmount(() => {
-  removeEventListener('keydown', key); removeEventListener('resize', fit); removeEventListener('mousemove', wake)
+  removeEventListener('keydown', key); removeEventListener('resize', fit); removeEventListener('pointermove', hover); removeEventListener('click', wake)
   removeEventListener('beforeprint', before); removeEventListener('afterprint', after); document.removeEventListener('fullscreenchange', onFull)
   clearTimeout(timer); document.documentElement.classList.remove('dk-on')
 })
@@ -99,11 +102,12 @@ onBeforeUnmount(() => {
     <FigDefs />
     <main class="dk-stage"><Content /></main>
     <div v-if="!over" class="dk-bar" aria-hidden="true"><i :style="{ width: `${(st.cur / Math.max(1, total)) * 100}%` }" /></div>
+    <p v-if="!over" class="dk-turn">Поверніть телефон боком — екран стане більшим. Гортайте пальцем ліворуч і праворуч.</p>
     <nav class="dk-nav" aria-label="Керування показом">
       <button type="button" title="Назад (←)" aria-label="Назад" @click="prev">‹</button>
       <button type="button" title="Далі (→)" aria-label="Далі" @click="next">›</button>
       <button type="button" title="Огляд (O)" @click="overview()">{{ over ? 'Закрити огляд' : 'Огляд' }}</button>
-      <button type="button" title="На весь екран (F)" @click="screen">{{ full ? 'Вийти з екрана' : 'На весь екран' }}</button>
+      <button v-if="canFull" type="button" title="На весь екран (F)" @click="screen">{{ full ? 'Вийти з екрана' : 'На весь екран' }}</button>
       <button type="button" title="Тема (T)" @click="isDark = !isDark">{{ ready && isDark ? 'Світла' : 'Темна' }}</button>
       <button type="button" title="До тексту лекції" @click="leave">До лекції</button>
     </nav>

@@ -86,7 +86,7 @@ html.dk-on { overflow: hidden; font-size: 16px; }
 /* керування */
 .dk-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: color-mix(in srgb, var(--f-line) 60%, transparent); } .dk-bar i { display: block; height: 100%; background: var(--f-grad); transition: width .25s; }
 .dk-nav { position: absolute; left: 14px; bottom: 9px; display: flex; gap: 6px; transition: opacity .3s; z-index: 5; }
-.dk.idle:not(.over) .dk-nav { opacity: 0; } .dk-nav:focus-within { opacity: 1 !important; }
+.dk.idle:not(.over) .dk-nav { opacity: 0; pointer-events: none; } .dk-nav:focus-within { opacity: 1 !important; }
 .dk-nav button, .dk-parts button { height: 29px; padding: 0 12px; border: 1px solid var(--f-line); border-radius: 10px; background: var(--f-surface); color: var(--f-text-2); font: 500 13.5px var(--vp-font-family-base); cursor: pointer; }
 .dk-nav button:nth-child(-n+2) { font-size: 20px; line-height: 1; } .dk-nav button:hover, .dk-parts button:hover { color: var(--f-text); border-color: var(--f-train); }
 .dk button:focus-visible { outline: 3px solid var(--f-train); outline-offset: 2px; }
@@ -99,9 +99,22 @@ html.dk-on { overflow: hidden; font-size: 16px; }
 .dk.over .dk-cell.cur { outline: 3px solid var(--f-train); outline-offset: 2px; } .dk.over .dk-slide { left: 0; top: 0; margin: 0; transform-origin: 0 0; transform: scale(.2); animation: none; } .dk.over .dk-slide > footer { font-size: 40px; color: var(--f-text); }
 .dk.over .dk-nav { position: fixed; } .dk-parts { position: fixed; left: 0; right: 0; top: 0; display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 24px; background: color-mix(in srgb, var(--f-surface) 92%, transparent); z-index: 6; }
 
+/* телефон: кнопки під палець, огляд у кілька стовпців, перелік частин одним рядком */
+.dk-turn { display: none; }
+@media (max-width: 600px), (max-height: 500px) {
+  .dk-nav { left: 12px; max-width: calc(100% - 24px); bottom: 12px; flex-wrap: wrap; gap: 8px; } .dk-nav button { height: 42px; min-width: 42px; white-space: nowrap; }
+  .dk-parts { flex-wrap: nowrap; overflow-x: auto; padding: 10px 12px; } .dk-parts button { height: 38px; flex: none; }
+  .dk.over .dk-stage > div > div { grid-template-columns: repeat(auto-fill, 166px); justify-content: center; gap: 12px; padding: 70px 12px 130px; }
+  .dk.over .dk-cell { width: 166px; height: 94px; } .dk.over .dk-slide { transform: scale(.13); }
+}
+/* портрет: під екраном показу вільно, тож кнопки не ховаються, а підказка радить повернути телефон */
+@media (max-width: 600px) and (orientation: portrait) {
+  .dk.idle:not(.over) .dk-nav { opacity: 1; pointer-events: auto; }
+  .dk-turn { display: block; position: absolute; left: 24px; right: 24px; top: calc(50% + 360px * var(--sc) + 22px); margin: 0; font-size: 15px; line-height: 1.45; text-align: center; color: var(--f-text-2); }
+}
 @media (prefers-reduced-motion: reduce) { .dk-slide { animation: none; } .dk * { transition: none !important; } }
 @media print {
   @page { size: 1280px 720px; margin: 0; }
-  html.dk-on { overflow: visible; } .dk-stage, .dk-stage > div, .dk-stage > div > div { height: auto; } .dk { position: static; overflow: visible; background: none; } .dk-nav, .dk-bar, .dk-parts, .dk-black { display: none !important; }
+  html.dk-on { overflow: visible; } .dk-stage, .dk-stage > div, .dk-stage > div > div { height: auto; } .dk { position: static; overflow: visible; background: none; } .dk-nav, .dk-bar, .dk-parts, .dk-black, .dk-turn { display: none !important; }
   .dk-cell { position: relative; display: block !important; width: 1280px; height: 720px; break-after: page; overflow: hidden; } .dk-slide { transform: none; left: 0; top: 0; margin: 0; animation: none; }
 }

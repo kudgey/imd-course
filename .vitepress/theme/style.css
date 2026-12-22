@@ -730,9 +730,10 @@ mjx-container[jax='SVG'] svg {
 .lab > div,
 .lab section { min-width: 0; }
 
-/* Режим презентації на телефоні не потрібен, а плаваюча кнопка перекриває текст */
-@media (max-width: 720px) {
-  .uk-pres-btn { display: none !important; }
+/* На телефоні лишається кнопка вгорі сторінки: плаваюча перекриває текст */
+@media (max-width: 720px), (max-height: 500px) {
+  .uk-pres-btn.float { display: none; }
+  .uk-pres-btn { min-height: 44px; }
 }
 
 /* Вікно 1280–1365 px (звичайний ноутбук): меню й зміст трохи вужчі, щоб схема (від 620 px) стала в колонку без прокрутки. */
