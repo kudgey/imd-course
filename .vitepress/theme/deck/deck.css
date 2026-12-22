@@ -13,7 +13,8 @@ html.dk-on { overflow: hidden; font-size: 16px; }
 .dk-slide > header { margin-bottom: 14px; }
 .dk-slide > header p { margin: 0; font-size: 15px; line-height: 20px; font-weight: 600; color: var(--f-train); }
 .dk-slide > header h2 { margin: 0; font-size: 36px; line-height: 1.16; font-weight: 660; letter-spacing: -.018em; }
-.dk-slide > footer { position: absolute; right: 44px; bottom: 10px; font: 600 14px var(--vp-font-family-mono); color: var(--f-text-2); } .dk-slide > footer span { opacity: .6; }
+/* номер екрана — у правому полі сцени (44 px), щоб не лягав на віджет, який займає всю висоту */
+.dk-slide > footer { position: absolute; right: 13px; bottom: 9px; text-align: right; font: 600 14px/1.2 var(--vp-font-family-mono); letter-spacing: -.08em; color: var(--f-text-2); } .dk-slide > footer span { display: block; opacity: .6; }
 
 /* текст */
 .dk .dk-body { min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 18px; font-size: 26px; line-height: 1.42; letter-spacing: 0; }
@@ -91,7 +92,7 @@ html.dk-on { overflow: hidden; font-size: 16px; }
 .dk.over { overflow-y: auto; cursor: auto; } .dk.over .dk-stage, .dk.over .dk-stage > div, .dk.over .dk-stage > div > div { height: auto; }
 .dk.over .dk-stage > div > div { display: grid; grid-template-columns: repeat(auto-fill, minmax(256px, 1fr)); gap: 18px; padding: 70px 24px 80px; justify-items: center; }
 .dk.over .dk-cell { position: relative; inset: auto; display: block; width: 256px; height: 144px; border-radius: 10px; overflow: hidden; border: 1px solid var(--f-line); background: var(--f-surface); cursor: pointer; } .dk.over .dk-cell * { pointer-events: none; }
-.dk.over .dk-cell.cur { outline: 3px solid var(--f-train); outline-offset: 2px; } .dk.over .dk-slide { left: 0; top: 0; margin: 0; transform-origin: 0 0; transform: scale(.2); animation: none; } .dk.over .dk-slide > footer { font-size: 40px; color: var(--f-text); }
+.dk.over .dk-cell.cur { outline: 3px solid var(--f-train); outline-offset: 2px; } .dk.over .dk-slide { left: 0; top: 0; margin: 0; transform-origin: 0 0; transform: scale(.2); animation: none; } .dk.over .dk-slide > footer { right: 44px; font-size: 40px; color: var(--f-text); } .dk.over .dk-slide > footer span { display: inline; }
 .dk.over .dk-nav { position: fixed; } .dk-parts { position: fixed; left: 0; right: 0; top: 0; display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 24px; background: color-mix(in srgb, var(--f-surface) 92%, transparent); z-index: 6; }
 
 /* телефон: кнопки під палець, огляд у кілька стовпців, перелік частин одним рядком */
