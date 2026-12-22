@@ -2,6 +2,7 @@ import { defineConfig } from 'vitepress'
 import { existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import course from './course.json'
+import { math } from './math'
 
 // GitHub Pages у підкаталозі вимагає base='/<репозиторій>/'.
 // Задається змінною оточення, тому той самий код працює і на власному домені.
@@ -34,7 +35,7 @@ export default defineConfig({
   // зайвий трафік, що росте з кожною новою лекцією (гейт ваги ≤ 3 МБ у tools/audit.mjs).
   router: { prefetchLinks: false },
   markdown: {
-    math: true,
+    math,
     lineNumbers: true,
     theme: { light: 'github-light', dark: 'github-dark' },
     image: { lazyLoading: true }
