@@ -8,6 +8,7 @@ import Figure from './components/Figure.vue'
 import RunOutput from './components/RunOutput.vue'
 import CodeFold from './components/CodeFold.vue'
 import PresButton from './components/PresButton.vue'
+import PanelToggle from './components/PanelToggle.vue'
 import CourseHome from './components/CourseHome.vue'
 import Materials from './components/Materials.vue'
 import Cards from './components/Cards.vue'
@@ -35,6 +36,8 @@ const Layout = defineComponent({
       ? h(Deck)
       : h(DefaultTheme.Layout, null, {
           'layout-top': () => h(FigDefs),
+          'nav-bar-content-before': () => h(PanelToggle, { side: 'left' }),
+          'nav-bar-content-after': () => h(PanelToggle, { side: 'right' }),
           'doc-before': () => h(PresButton),
           'layout-bottom': () => h(PresButton, { float: true }),
         })

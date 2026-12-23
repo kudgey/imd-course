@@ -59,6 +59,8 @@ export default defineConfig({
     image: { lazyLoading: true }
   },
   head: [
+    // Згорнуті бічні меню (PanelToggle.vue): клас ставимо до першого малювання сторінки.
+    ['script', {}, `try{for(const c of ['uk-noleft','uk-noright'])localStorage.getItem(c)&&document.documentElement.classList.add(c)}catch{}`],
     ['link', { rel: 'icon', type: 'image/svg+xml', href: base + 'favicon.svg' }],
     ['meta', { name: 'theme-color', content: '#3D4EC4' }],
     ['meta', { property: 'og:title', content: course.title }],

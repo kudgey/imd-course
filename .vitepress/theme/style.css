@@ -741,3 +741,37 @@ mjx-container[jax='SVG'] svg {
   :root { --vp-sidebar-width: 268px; }
   .VPDoc.has-aside .aside { max-width: 232px; padding-left: 8px; }
 }
+
+/* --- згортання бічних меню (PanelToggle.vue) ------------------------------ */
+/* Кнопка є лише там, де є що згортати: меню лекцій — від 960 px, зміст сторінки — від 1280 px. */
+
+.uk-panel-btn { display: none; flex-shrink: 0; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 10px; color: var(--vp-c-text-2); }
+.uk-panel-btn:hover { color: var(--uk-accent); background: var(--uk-accent-soft); }
+.uk-panel-btn:focus-visible { outline: 3px solid var(--uk-accent); outline-offset: -2px; }
+.uk-panel-btn.left { margin-left: 8px; }
+.uk-panel-btn.right { margin-left: 12px; margin-right: -8px; }
+
+@media (min-width: 960px) {
+  .VPNavBar.has-sidebar .uk-panel-btn.left { display: inline-flex; }
+  html.uk-noleft .VPSidebar { display: none; }
+  html.uk-noleft .VPContent.has-sidebar { padding-left: 0; padding-right: 0; }
+  html.uk-noleft .VPLocalNav.has-sidebar { padding-left: 0; }
+  html.uk-noleft .VPNavBar.has-sidebar { background-color: var(--vp-nav-bg-color); }
+  html.uk-noleft .VPNavBar.has-sidebar .divider { padding-left: 0; }
+  html.uk-noleft .VPNavBarTitle.has-sidebar .title { border-bottom-color: transparent; }
+  html.uk-noleft .VPDoc.has-aside .content-container { max-width: 860px; }
+}
+
+@media (min-width: 1280px) {
+  html:has(.VPDoc.has-aside) .uk-panel-btn.right { display: inline-flex; }
+  html.uk-noright .VPDoc.has-aside .aside { display: none; }
+  html.uk-noright .VPDoc.has-aside .content-container { max-width: 860px; }
+  /* зміст згорнуто — плаваюча кнопка опиняється над текстом, тож лишається самим значком на полі */
+  html.uk-noright .uk-pres-btn.float { right: 0.6rem; padding: 0.6rem; }
+  html.uk-noright .uk-pres-btn.float .t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+  /* обидва меню згорнуто — лекція на всю сторінку */
+  html.uk-noleft.uk-noright .VPDoc.has-aside .content-container { max-width: 1120px; }
+  html.uk-noleft.uk-noright .VPDoc.has-aside .vp-doc { font-size: 1.08rem; }
+  html.uk-noleft.uk-noright .VPDoc.has-aside .vp-doc > div > p { max-width: none; }
+}
