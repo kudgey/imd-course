@@ -9,7 +9,7 @@ const published: string[] = theme.value.published ?? []
 
 <template>
   <div class="uk-hero">
-    <div class="uk-hero__eyebrow">КПІ ім. Ігоря Сікорського · магістратура · 2026/2027</div>
+    <div class="uk-hero__eyebrow">КПІ ім. Ігоря Сікорського · бакалаврат, 4 курс · 2026/2027</div>
     <h1>{{ course.title }}</h1>
     <p class="uk-hero__lead">
       Вісімнадцять лекцій про те, як із медичного зображення отримати діагностично

@@ -39,7 +39,7 @@ const deckKeepsLayout = {
 export default defineConfig({
   vite: { css: { postcss: { plugins: [deckKeepsLayout] } } },
   title: course.short,
-  description: `Магістерський курс «${course.title}». КПІ ім. Ігоря Сікорського.`,
+  description: `Курс для 4 року бакалаврату «${course.title}». КПІ ім. Ігоря Сікорського.`,
   lang: 'uk-UA',
   base,
   cleanUrls: true,
