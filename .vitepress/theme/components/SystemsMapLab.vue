@@ -43,5 +43,6 @@ const same = computed(() => data.filter(d => d.who === now.value.who && d.id !==
 .sm-scale .on { border: 1px solid var(--f-train); background: var(--f-train); color: var(--f-surface); font-weight: 650; }
 .sysmap .sm-same { margin: 6px 0 8px; font-size: 14px; color: var(--f-text-2); }
 dl { margin: 0; } dl > div { display: grid; grid-template-columns: 150px 1fr; gap: 12px; padding: 7px 0; border-top: 1px solid var(--f-line); } dt { font-size: 14px; font-weight: 400; color: var(--f-text-2); } dd { margin: 0; font-size: 15.5px; line-height: 1.4; }
+@media (max-width: 1150px) { .sm-row { grid-template-columns: repeat(4, minmax(0, 1fr)); } .sm-scale { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 640px) { .sm-row { grid-template-columns: repeat(4, minmax(0, 1fr)); } .sm-main { grid-template-columns: 1fr; } .sm-pic { aspect-ratio: 16 / 9; } .sm-scale { grid-template-columns: 1fr 1fr; } dl > div { grid-template-columns: 1fr; gap: 0; } }
 </style>
