@@ -1,5 +1,5 @@
 # Середовище студента для лабораторних робіт курсу «Аналіз медичних зображень»
-# Python 3.12 (перевірено у чистому venv на macOS arm64, 05.10.2026 — разом з усіма блоками нижче). Встановлення:
+# Python 3.12 (перевірено у чистому venv на macOS arm64, 05.10.2026; блок ЛР4 додано 23.12.2026, сумісність його версій перевірено розв’язанням залежностей). Встановлення:
 #   python3.12 -m venv .venv && source .venv/bin/activate
 #   pip install -r requirements-students.txt
 # Версії закріплені: відтворюваність — частина кожної лабораторної.
@@ -26,22 +26,18 @@ albumentations==2.0.8
 torchxrayvision==1.4.0
 medmnist==3.0.2
 grad-cam==1.5.7
+opencv-python==5.0.0.93
 
 notebook==7.6.3
 ipykernel==7.2.0
 tqdm==4.67.3
 
-# --- детектор рамок (додатковий трек ЛР3); ліцензія ultralytics — AGPL-3.0.
-# Пастка: import ultralytics без змінної OMP_NUM_THREADS лишає torch з 1 потоком —
-# задайте змінну до імпорту або torch.set_num_threads(...) після.
-ultralytics==8.4.115
-ultralytics-thop==2.2.2
-opencv-python==5.0.0.93
-polars==1.44.2
-polars-runtime-32==1.44.2
-nvidia-ml-py==13.615.71
+# --- трансформери й моделі «зображення — текст» (ЛР4)
+open_clip_torch==3.3.0
+transformers==5.7.0
+ftfy==6.3.1
 
-# --- планування nnU-Net v2 (ЛР4) і його закріплені залежності
+# --- планування nnU-Net v2 (ЛР3) і його закріплені залежності
 nnunetv2==2.6.4
 acvl-utils==0.2.6
 batchgenerators==0.25.3
@@ -58,7 +54,7 @@ yacs==0.1.8
 future==1.0.0
 unittest2==1.1.0
 
-# --- сервіс прототипу (ЛР6)
+# --- сервіс прототипу (ЛР5)
 fastapi==0.136.1
 starlette==1.7.0
 uvicorn==0.54.0
