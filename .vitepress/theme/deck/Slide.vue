@@ -4,7 +4,7 @@
 import { computed, inject } from 'vue'
 import { deckKey } from './state'
 
-const props = defineProps<{ n: number; total: number; kind: string; t: string; part?: string; lazy?: boolean; w?: number; dense?: boolean }>()
+const props = defineProps<{ n: number; total: number; kind: string; t: string; part?: string; lazy?: boolean; side?: boolean; w?: number; dense?: boolean }>()
 const deck = inject(deckKey)!
 const active = computed(() => deck.cur === props.n)
 const live = computed(() => !props.lazy || deck.seen[props.n])
@@ -12,7 +12,7 @@ const live = computed(() => !props.lazy || deck.seen[props.n])
 
 <template>
   <section :id="`s${n}`" class="dk-cell" :class="{ cur: active }" :aria-hidden="!active && !deck.all" :aria-label="t">
-    <div class="dk-slide" :class="[`k-${kind}`, { dense }]">
+    <div class="dk-slide" :class="[`k-${kind}`, { side, dense }]">
       <header v-if="kind !== 'title'"><p>{{ part }}</p><h2>{{ t }}</h2></header>
       <div class="dk-body vp-doc" :style="w ? { '--w': `${w}px` } : undefined">
         <slot v-if="live" />
