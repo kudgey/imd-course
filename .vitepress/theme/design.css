@@ -254,7 +254,18 @@ html:not(.dark) .dg circle + text[style*='fill:var(--vp-c-bg)'] { fill: #fff !im
   .nd .lab { padding: 18px 16px; }
   .nd .vp-doc h2[id^='зміст-лекці'] ~ ol:first-of-type { padding: 16px 18px 16px 40px; }
 }
+/* довга формула: на широкому екрані ціла, на вузькому переноситься перед знаком (.vitepress/mathbreak.ts) */
+.nd .nb, .nd .vp-doc mjx-container.brk { white-space: nowrap; }
+.nd .vp-doc mjx-container.brk > svg { display: inline-block; }
+@media (max-width: 767px) {
+  .nd .vp-doc mjx-container.brk { white-space: normal; }
+  .nd .vp-doc mjx-container.brk:not([display='true']) { display: inline; overflow: visible; }
+  .nd .vp-doc mjx-container.brk[display='true'] { line-height: 2; }
+}
+
 @media print {
+  .nd .nd-head .ic { display: none; }
+  .nd .vp-doc *, .nd .vp-doc { box-shadow: none !important; }
   .nd .aura, .nd .VPNav, .nd .VPLocalNav, .nd .VPSidebar, .nd .uk-pres-btn, .nd .VPDocFooter { display: none !important; }
   .nd .VPContent.has-sidebar { padding: 0; }
   .nd .lab, .nd .uk-sf, .nd .uk-figure__frame, .nd .vp-doc .uk-table, .nd .cf, .nd .ro, .nd .vp-doc mjx-container[display='true'] { box-shadow: none !important; }

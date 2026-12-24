@@ -51,6 +51,12 @@ export default {
   extends: DefaultTheme,
   Layout,
   enhanceApp({ app }) {
+    // Друк — завжди світлою темою: на папері темні блоки схем і бліді літери не читаються. Після друку тема повертається.
+    if (typeof window !== 'undefined') {
+      const root = document.documentElement; let dark = false
+      addEventListener('beforeprint', () => { dark = root.classList.contains('dark') && !!document.querySelector('.nd'); if (dark) root.classList.remove('dark') })
+      addEventListener('afterprint', () => { if (dark) root.classList.add('dark') })
+    }
     app.component('Figure', Figure)
     app.component('StepFigure', StepFigure)
     app.component('Slide', Slide)

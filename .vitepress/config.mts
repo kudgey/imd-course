@@ -3,6 +3,7 @@ import { existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import course from './course.json'
 import { math } from './math'
+import { mathBreak } from './mathbreak'
 import { icon, lookKey } from './look'
 
 // GitHub Pages у підкаталозі вимагає base='/<репозиторій>/'.
@@ -59,6 +60,7 @@ export default defineConfig({
   router: { prefetchLinks: false },
   markdown: {
     math,
+    config: mathBreak,
     lineNumbers: true,
     theme: { light: 'github-light', dark: 'github-dark' },
     image: { lazyLoading: true }
