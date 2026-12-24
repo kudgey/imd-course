@@ -54,6 +54,9 @@
 .dg text.txt-enc { fill: var(--t-enc); } .dg text.txt-train { fill: var(--t-train); } .dg text.txt-out { fill: var(--t-out); }
 .dg text.txt-unc { fill: var(--t-unc); } .dg text.txt-cyan { fill: var(--t-cyan); } .dg text.txt-pink { fill: var(--t-pink); }
 
+.dg text[style*='fill:var(--f-enc)'] { fill: var(--t-enc) !important; } .dg text[style*='fill:var(--f-train)'] { fill: var(--t-train) !important; } .dg text[style*='fill:var(--f-out)'] { fill: var(--t-out) !important; } .dg text[style*='fill:var(--f-unc)'] { fill: var(--t-unc) !important; } .dg text[style*='fill:var(--f-cyan)'] { fill: var(--t-cyan) !important; } .dg text[style*='fill:var(--f-pink)'] { fill: var(--t-pink) !important; }
+.lc-m, .lc-an.ok { color: var(--t-out) !important; } .bad .lc-m, .lc-an.no { color: var(--t-pink) !important; }
+
 /* значок: кольорова плитка з білим рисунком */
 .ic { display: inline-grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 9px; color: #fff;
   background: linear-gradient(145deg, color-mix(in srgb, var(--tc) 82%, #fff), var(--tc) 45%, var(--tc2));
@@ -88,7 +91,9 @@
 .nd .VPNavBarMenu + .VPNavBarAppearance::before { display: none; }
 .nd .VPNavBarMenuLink { line-height: 42px; font-size: 14.5px; padding: 0 14px; }
 .nd .VPNavBarAppearance { height: 44px; padding: 0 12px; align-items: center; }
-.nd .VPNavBarExtra { display: none; }
+.nd .VPNavBarExtra { margin-right: 0; } .nd .VPNavBarExtra > .button { width: 44px; height: 44px; padding: 0; justify-content: center; border-radius: 99px; background: var(--nd-glass); border: 1px solid var(--nd-glass-line); box-shadow: var(--nd-glass-sh); }
+.nd .VPMenu { border-radius: 18px; background: var(--uk-card); }
+.nd .VPNavBarSearch { flex-grow: 0; margin-left: auto; padding-left: 0; }
 .nd .uk-panel-btn { width: 44px; height: 44px; margin: 0; }
 .nd .VPNavBarHamburger { width: 44px; height: 44px; }
 
@@ -169,7 +174,7 @@
 .nd .vp-doc .uk-table > table { border: 0; border-radius: 0; box-shadow: none; }
 .nd .vp-doc .uk-table th { background: none; text-transform: none; letter-spacing: 0; font-size: 14px; padding: 14px 18px; border-bottom: 1px solid var(--vp-c-border); } .nd .vp-doc .uk-table td { padding: 12px 18px; }
 .nd .vp-doc blockquote { font-family: var(--nd-font); font-size: 17px; border-left: 0; padding: 18px 24px; }
-.nd .vp-doc .custom-block { padding: 16px 22px; } .nd .vp-doc .custom-block.info { background: var(--uk-accent-soft); box-shadow: none; }
+.nd .vp-doc .custom-block { padding: 16px 22px; } .nd .vp-doc .custom-block code { color: inherit; } .nd .vp-doc .custom-block.info { background: var(--uk-accent-soft); box-shadow: none; }
 .nd .vp-doc mjx-container[jax='SVG'][display='true'] { padding: 18px 22px; }
 .nd .uk-figure__frame { padding: 16px; border-radius: 24px; } .nd .uk-figure__frame:hover { box-shadow: 0 2px 4px rgba(0, 0, 0, .04), 0 18px 44px rgba(20, 20, 60, .13); }
 .dark .nd .uk-figure__frame { background-color: #f5f5f7; }      /* схеми першоджерел намальовано для білого тла */
