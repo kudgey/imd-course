@@ -113,7 +113,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="dk" :class="{ over, idle }" :style="{ '--sc': scale }" @pointerup="release" @touchstart.passive="down" @touchend.passive="up" @click.capture="pickCell">
+  <div class="dk" :class="[{ over, idle }, `t-${frontmatter.lecture}`]" :style="{ '--sc': scale }" @pointerup="release" @touchstart.passive="down" @touchend.passive="up" @click.capture="pickCell">
     <FigDefs />
     <main class="dk-stage"><Content /></main>
     <div v-if="!over" class="dk-bar" aria-hidden="true"><i :style="{ width: `${(st.cur / Math.max(1, total)) * 100}%` }" /></div>

@@ -3,6 +3,8 @@ import { useData, type Theme } from 'vitepress'
 import { defineAsyncComponent, defineComponent, h } from 'vue'
 import './style.css'
 import './figures.css'
+import './look.css'
+import './design.css'
 
 import Figure from './components/Figure.vue'
 import RunOutput from './components/RunOutput.vue'
@@ -21,6 +23,7 @@ import StepFigure from './components/StepFigure.vue'
 import FigDefs from './components/FigDefs.vue'
 import Deck from './deck/Deck.vue'
 import Slide from './deck/Slide.vue'
+import { icon, lookKey } from '../look'
 
 // Віджети лекцій (*Lab.vue) реєструються автоматично за іменем файлу: новий віджет не
 // потребує правки цього файла. Реєстрація асинхронна — кожен віджет (код і імпортовані
@@ -31,14 +34,14 @@ const labs = import.meta.glob('./components/*Lab.vue') as Record<string, () => P
 // Повноекранний показ лекції — окрема сторінка /slides/NN зі своїм макетом (layout: deck).
 const Layout = defineComponent({
   setup() {
-    const { frontmatter } = useData()
+    const { frontmatter, page } = useData()
     return () => frontmatter.value.layout === 'deck'
       ? h(Deck)
       : h(DefaultTheme.Layout, null, {
-          'layout-top': () => h(FigDefs),
+          'layout-top': () => [h('div', { class: 'aura', 'aria-hidden': 'true' }), h(FigDefs)],
           'nav-bar-content-before': () => h(PanelToggle, { side: 'left' }),
           'nav-bar-content-after': () => h(PanelToggle, { side: 'right' }),
-          'doc-before': () => h(PresButton),
+          'doc-before': () => h('div', { class: 'nd-head' }, [h('span', { innerHTML: icon(lookKey(page.value.relativePath), 'xl') }), h(PresButton)]),
           'layout-bottom': () => h(PresButton, { float: true }),
         })
   },

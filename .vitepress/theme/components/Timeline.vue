@@ -36,7 +36,7 @@ defineProps<{ items: { k: string; v: string; extra?: string }[] }>()
   height: 9px;
   border-radius: 50%;
   background: var(--uk-accent);
-  border: 2px solid var(--vp-c-bg);
+  border: 2px solid var(--uk-card);
 }
 .tml__body { display: flex; flex-direction: column; gap: 0.1rem; }
 .tml__k {

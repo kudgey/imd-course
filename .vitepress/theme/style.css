@@ -445,7 +445,7 @@ mjx-container[jax='SVG'] svg {
   border: 1px solid var(--uk-line);
   border-radius: 12px;
   padding: 1.15rem 1.25rem 1.25rem;
-  background: var(--vp-c-bg);
+  background: var(--uk-card);
   transition: border-color 0.18s ease, transform 0.18s ease;
 }
 
@@ -506,7 +506,7 @@ mjx-container[jax='SVG'] svg {
   border-radius: 12px;
   padding: 1.15rem 1.25rem 1.25rem;
   margin: 1.8rem 0;
-  background: var(--vp-c-bg);
+  background: var(--uk-card);
 }
 
 .lab__head {
@@ -738,7 +738,6 @@ mjx-container[jax='SVG'] svg {
 
 /* Вікно 1280–1365 px (звичайний ноутбук): меню й зміст трохи вужчі, щоб схема (від 620 px) стала в колонку без прокрутки. */
 @media (min-width: 1280px) and (max-width: 1365px) {
-  :root { --vp-sidebar-width: 268px; }
   .VPDoc.has-aside .aside { max-width: 232px; padding-left: 8px; }
 }
 

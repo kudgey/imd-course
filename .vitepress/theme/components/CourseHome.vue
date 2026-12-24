@@ -2,15 +2,19 @@
 /** Головна: карта курсу за розділами силабусу. Назви — з .vitepress/course.json. */
 import { withBase, useData } from 'vitepress'
 import course from '../../course.json'
+import { icon } from '../../look'
 
 const { theme } = useData()
 const published: string[] = theme.value.published ?? []
+// Акцент кольором на двох словах назви; якщо назву змінять, вона лишиться без акценту.
+const [before, after] = course.title.split('медичних зображень')
 </script>
 
 <template>
   <div class="uk-hero">
     <div class="uk-hero__eyebrow">КПІ ім. Ігоря Сікорського · бакалаврат, 4 курс · 2026/2027</div>
-    <h1>{{ course.title }}</h1>
+    <h1 v-if="after !== undefined">{{ before }}<em>медичних зображень</em>{{ after }}</h1>
+    <h1 v-else>{{ course.title }}</h1>
     <p class="uk-hero__lead">
       Вісімнадцять лекцій про те, як із медичного зображення отримати діагностично
       корисну відповідь і як перевірити, що їй можна довіряти. Наскрізний приклад —
@@ -25,15 +29,16 @@ const published: string[] = theme.value.published ?? []
 
   <div class="uk-blocks">
     <section v-for="b in course.blocks" :key="b.code" class="uk-block">
-      <div class="uk-block__tag">РОЗДІЛ {{ b.code }}</div>
+      <div class="uk-block__tag">Розділ {{ b.code }}</div>
       <h3>{{ b.name }}</h3>
       <p class="uk-block__lead">{{ b.lead }}</p>
-      <ol :start="Number(b.lectures[0].n)">
-        <li v-for="l in b.lectures" :key="l.n">
-          <a v-if="published.includes(l.n)" :href="withBase(`/lectures/${l.n}`)">{{ l.t }}</a>
-          <span v-else>{{ l.t }}</span>
-        </li>
-      </ol>
+      <div class="uk-tiles">
+        <component :is="published.includes(l.n) ? 'a' : 'div'" v-for="l in b.lectures" :key="l.n" class="uk-tile"
+          :href="published.includes(l.n) ? withBase(`/lectures/${l.n}`) : undefined">
+          <span class="uk-tile__top"><span v-html="icon(l.n)" /><span class="uk-tile__n">{{ l.n }}</span></span>
+          <b>{{ l.t }}</b>
+        </component>
+      </div>
     </section>
   </div>
 
@@ -59,45 +64,29 @@ const published: string[] = theme.value.published ?? []
 </template>
 
 <style scoped>
-.uk-hero__author {
-  margin-top: 1.4rem;
-  font-size: 0.95rem;
-  color: var(--vp-c-text-2);
-  border-left: 3px solid var(--uk-accent);
-  padding-left: 0.8rem;
+.uk-hero__author { margin-top: 18px; font-size: 16px; font-weight: 540; color: var(--vp-c-text-2); }
+.uk-blocks { display: block; margin: 0; }
+.uk-block, .uk-block:hover { border: 0; padding: 0; margin: 48px 0 0; background: none; transform: none; }
+.uk-block__tag { font: 640 14px var(--vp-font-family-base); letter-spacing: 0; }
+.uk-block__tag::first-letter { text-transform: uppercase; }
+.uk-block h3 { margin: 4px 0 8px; font-size: 25px; line-height: 1.2; letter-spacing: -.02em; font-weight: 700; text-wrap: balance; }
+.uk-block__lead { margin: 0 0 18px; max-width: 760px; font-size: 16px; line-height: 1.55; color: var(--vp-c-text-2); }
+.uk-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 14px; }
+.uk-tile { display: flex; flex-direction: column; justify-content: space-between; gap: 20px; min-height: 156px; padding: 18px; border: 0; border-radius: 24px; background: var(--uk-card); box-shadow: var(--nd-shadow); color: var(--vp-c-text-1); text-decoration: none; transition: transform .25s cubic-bezier(.3, 1.3, .5, 1), box-shadow .25s; }
+a.uk-tile:hover { transform: translateY(-3px); color: var(--vp-c-text-1); box-shadow: 0 2px 4px rgba(0, 0, 0, .04), 0 18px 44px rgba(20, 20, 60, .13); }
+a.uk-tile:focus-visible { outline: 3px solid var(--uk-accent); outline-offset: 2px; }
+.uk-tile__top { display: flex; justify-content: space-between; align-items: flex-start; }
+.uk-tile__top :deep(.ic) { width: 46px; height: 46px; border-radius: 14px; }
+.uk-tile__n { font-size: 14px; font-weight: 540; color: var(--vp-c-text-3); font-variant-numeric: tabular-nums; }
+.uk-tile b { font-size: 17px; line-height: 1.27; letter-spacing: -.012em; font-weight: 640; overflow-wrap: break-word; }
+.uk-sources { margin-top: 56px; padding: 24px 28px; border-radius: 28px; background: var(--uk-card); box-shadow: var(--nd-shadow); }
+.uk-sources h3 { margin: 0 0 10px; font-size: 20px; letter-spacing: -.015em; }
+.uk-sources p { margin: 0 0 10px; font-size: 15.5px; line-height: 1.6; color: var(--vp-c-text-2); max-width: none; }
+.uk-sources p:last-child { margin: 0; }
+@media (max-width: 640px) {
+  .uk-tiles { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .uk-tile { min-height: 148px; padding: 14px; } .uk-tile b { font-size: 15px; hyphens: auto; }
+  .uk-sources { padding: 20px 18px; border-radius: 24px; }
 }
-.uk-block__lead {
-  font-size: 0.86rem;
-  line-height: 1.5;
-  color: var(--vp-c-text-3);
-  margin: 0 0 0.7rem;
-}
-.uk-block ol { list-style: decimal; }
-.uk-block ol li::marker {
-  font-family: var(--vp-font-family-mono);
-  font-size: 0.78rem;
-  color: var(--vp-c-text-3);
-}
-
-
-.uk-sources {
-  margin-top: 2.5rem;
-  padding-top: 1.8rem;
-  border-top: 1px solid var(--uk-line);
-}
-.uk-sources h3 {
-  margin: 0 0 0.8rem;
-  font-size: 1rem;
-  letter-spacing: -0.01em;
-}
-.uk-sources p {
-  margin: 0 0 0.7rem;
-  font-size: 0.86rem;
-  line-height: 1.6;
-  color: var(--vp-c-text-2);
-  max-width: 78ch;
-}
-.uk-sources__note {
-  color: var(--vp-c-text-3);
-}
+@media print { .uk-tile, .uk-sources { box-shadow: none; } }
 </style>

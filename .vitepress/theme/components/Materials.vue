@@ -73,7 +73,7 @@ const ICON: Record<string, string> = {
   border: 1px solid var(--uk-line);
   border-radius: 4px;
   padding: 0.05em 0.35em;
-  background: var(--vp-c-bg);
+  background: var(--uk-card);
 }
 .mt__note {
   margin: 0.2rem 0 0 1.9rem;

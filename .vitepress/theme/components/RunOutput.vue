@@ -29,7 +29,7 @@
   border-top: 0;
   border-radius: 0 0 10px 10px;
   overflow: hidden;
-  background: var(--vp-c-bg);
+  background: var(--uk-card);
 }
 .ro__head {
   display: flex;

@@ -42,7 +42,7 @@ withDefaults(
   border: 1px solid var(--uk-line);
   border-left: 3px solid var(--uk-accent);
   border-radius: 9px;
-  background: var(--vp-c-bg);
+  background: var(--uk-card);
   transition: border-color 0.16s ease, transform 0.16s ease;
 }
 .is-warm .cds__item { border-left-color: var(--uk-warm); }

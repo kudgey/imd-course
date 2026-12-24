@@ -32,7 +32,7 @@ withDefaults(
   border: 1px solid var(--uk-line);
   border-top: 3px solid var(--uk-accent);
   border-radius: 9px;
-  background: var(--vp-c-bg);
+  background: var(--uk-card);
 }
 .is-warm .stp__node { border-top-color: var(--uk-warm); }
 .is-green .stp__node { border-top-color: var(--uk-green); }

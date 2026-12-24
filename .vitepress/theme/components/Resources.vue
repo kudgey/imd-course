@@ -49,7 +49,7 @@ const rows = computed(() => props.items.map((it) => ({ ...it, ...meta(it.k) })))
   padding: 0.55rem 0.8rem;
   border: 1px solid var(--uk-line);
   border-radius: 9px;
-  background: var(--vp-c-bg);
+  background: var(--uk-card);
   transition: border-color 0.16s ease, transform 0.16s ease;
 }
 .rsc__item:hover { border-color: var(--uk-accent); transform: translateX(2px); }

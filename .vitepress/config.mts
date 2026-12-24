@@ -3,6 +3,7 @@ import { existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import course from './course.json'
 import { math } from './math'
+import { icon, lookKey } from './look'
 
 // GitHub Pages у підкаталозі вимагає base='/<репозиторій>/'.
 // Задається змінною оточення, тому той самий код працює і на власному домені.
@@ -43,6 +44,10 @@ export default defineConfig({
   lang: 'uk-UA',
   base,
   cleanUrls: true,
+  // Клас сторінки: nd — новий вигляд, t-NN — кольори лекції (theme/look.css). Для показу клас ставить Deck.vue.
+  transformPageData(page) {
+    if (page.frontmatter.layout !== 'deck') page.frontmatter.pageClass = `nd t-${lookKey(page.relativePath)}`
+  },
   srcExclude: ['README.md'],
   // .ipynb і .py лежать у public/ як файли для завантаження (шаблон звіту, скрипт для студентів);
   // VitePress шукає таку сторінку й вважає посилання мертвим. Наявність файла перевіряє
@@ -62,7 +67,7 @@ export default defineConfig({
     // Згорнуті бічні меню (PanelToggle.vue): клас ставимо до першого малювання сторінки.
     ['script', {}, `try{for(const c of ['uk-noleft','uk-noright'])localStorage.getItem(c)&&document.documentElement.classList.add(c)}catch{}`],
     ['link', { rel: 'icon', type: 'image/svg+xml', href: base + 'favicon.svg' }],
-    ['meta', { name: 'theme-color', content: '#3D4EC4' }],
+    ['meta', { name: 'theme-color', content: '#f5f5f7' }],
     ['meta', { property: 'og:title', content: course.title }],
   ],
   themeConfig: {
@@ -75,14 +80,14 @@ export default defineConfig({
     ],
     sidebar: [
       { text: 'Курс', items: [
-        { text: 'Огляд і структура', link: '/' },
-        { text: 'Лабораторні роботи', link: '/labs' }
+        { text: `${icon('home')}<span class="tx">Огляд і структура</span>`, link: '/' },
+        { text: `${icon('labs')}<span class="tx">Лабораторні роботи</span>`, link: '/labs' }
       ]},
       ...course.blocks.map(b => ({
         text: `Розділ ${b.code} · ${b.short}`,
         collapsed: false,
         items: b.lectures.map(l => ({
-          text: `${l.n} · ${l.t}`,
+          text: `${icon(l.n)}<span class="tx">${l.n} · ${l.t}</span>`,
           ...(published.includes(l.n) ? { link: `/lectures/${l.n}` } : {})
         }))
       })),
