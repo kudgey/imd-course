@@ -7,11 +7,6 @@
 defineProps<{
   items: { title: string; url: string; kind?: string; note?: string }[]
 }>()
-
-const ICON: Record<string, string> = {
-  PDF: '📄', стаття: '📄', книга: '📘', документація: '⚙',
-  демо: '▶', курс: '🎓', код: '⌨', дані: '📊', відео: '▶'
-}
 </script>
 
 <template>
@@ -20,7 +15,6 @@ const ICON: Record<string, string> = {
     <ul class="mt__list">
       <li v-for="it in items" :key="it.url">
         <a :href="it.url" target="_blank" rel="noopener">
-          <span class="mt__icon">{{ ICON[it.kind || ''] || '↗' }}</span>
           <span class="mt__title">{{ it.title }}</span>
           <span v-if="it.kind" class="mt__kind">{{ it.kind }}</span>
         </a>
@@ -62,7 +56,6 @@ const ICON: Record<string, string> = {
   color: var(--uk-accent);
   border-bottom-color: currentColor;
 }
-.mt__icon { flex: none; font-size: 0.88rem; opacity: 0.75; }
 .mt__title { border-bottom: 1px solid transparent; }
 .mt__kind {
   flex: none;
@@ -76,7 +69,7 @@ const ICON: Record<string, string> = {
   background: var(--uk-card);
 }
 .mt__note {
-  margin: 0.2rem 0 0 1.9rem;
+  margin: 0.2rem 0 0;
   font-size: 0.82rem;
   line-height: 1.5;
   color: var(--vp-c-text-3);
