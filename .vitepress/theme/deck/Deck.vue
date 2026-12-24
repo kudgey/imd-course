@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /* Повноекранний показ лекції. Сцена 1280 × 720 масштабується під екран.
-   → пробіл PageDown — далі (спершу кроки, потім наступний екран), ← PageUp — назад,
+   → пробіл PageDown — наступний екран, ← PageUp — попередній,
    Home/End, O — огляд, F — на весь екран, T — тема, B — затемнити.
    Esc — на крок назовні: затемнення → огляд → повний екран → текст лекції. */
 import { computed, onBeforeUnmount, onMounted, provide, reactive, ref, watch } from 'vue'
@@ -13,9 +13,9 @@ const { frontmatter, isDark } = useData()
 const router = useRouter()
 const meta = computed(() => (frontmatter.value.slides || []) as SlideMeta[])
 const total = computed(() => meta.value.length)
-const st = reactive({ cur: 1, step: 0, all: false, seen: { 1: true } as Record<number, boolean> })
+const st = reactive({ cur: 1, all: false, seen: { 1: true } as Record<number, boolean> })
 provide(deckKey, st)
-const now = computed(() => meta.value[st.cur - 1] || { t: '', part: '', kind: '', min: 0, max: 0 })
+const now = computed(() => meta.value[st.cur - 1] || { t: '', part: '', kind: '' })
 const scale = ref(1), over = ref(false), black = ref(false), full = ref(false), idle = ref(false), print = ref(false), ready = ref(false), canFull = ref(true)
 const partsList = computed(() => {
   const r: { t: string; from: number }[] = []
@@ -24,14 +24,13 @@ const partsList = computed(() => {
 })
 watch([over, print], () => { st.all = over.value || print.value })
 
-function to(n: number, last = false) {
+function to(n: number) {
   st.cur = Math.max(1, Math.min(total.value, n))
-  st.step = last ? now.value.max : now.value.min
   st.seen[st.cur] = true
   history.replaceState(history.state, '', `#s${st.cur}`)
 }
-function next() { if (st.step < now.value.max) st.step++; else if (st.cur < total.value) to(st.cur + 1) }
-function prev() { if (st.step > now.value.min) st.step--; else if (st.cur > 1) to(st.cur - 1, true) }
+function next() { if (st.cur < total.value) to(st.cur + 1) }
+function prev() { if (st.cur > 1) to(st.cur - 1) }
 function overview(v = !over.value) {
   over.value = v
   if (v) requestAnimationFrame(() => document.getElementById(`s${st.cur}`)?.scrollIntoView({ block: 'center' }))
