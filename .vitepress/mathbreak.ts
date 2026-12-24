@@ -1,7 +1,7 @@
 // Перенос довгих формул на телефоні. MathJax віддає формулу одним малюнком, тож рядок її не ламає: вона
 // обрізалася справа, а крапка після неї йшла на новий рядок. Тут малюнок ріжемо на шматки перед знаками
 // верхнього рівня (=, ≈, +, −, ·). Шматки стоять впритул, на широкому екрані вигляд той самий; переносити
-// їх дозволяє лише CSS для вузького екрана (theme/design.css, клас brk). Числа й позначення не міняються.
+// їх можна лише там, де CSS показує <wbr>, тобто на вузькому екрані (theme/design.css, клас brk). Числа й позначення не міняються.
 const REL = new Set(['3D', '2248', '2264', '2265', '3C', '3E', '21D2', '2192', '223C'])
 const BIN = new Set(['2B', '2212', '22C5', 'D7'])
 const OPEN = new Set(['28', '5B', '7B', '2C', '3B'])
@@ -18,7 +18,7 @@ function children(s: string): [number, number][] {
 }
 
 export function breakable(html: string): string {
-  const m = html.match(/^([\s\S]*?<mjx-container class=")([^"]*)("[^>]*>)(<svg [^>]*>)(<g [^>]*><g data-mml-node="math"[^>]*>)([\s\S]*)(<\/g><\/g><\/svg>)([\s\S]*)$/)
+  const m = html.match(/^([\s\S]*?<mjx-container [^>]*?class=")([^"]*)("[^>]*>)(<svg [^>]*>)(<g [^>]*><g data-mml-node="math"[^>]*>)([\s\S]*)(<\/g><\/g><\/svg>)([\s\S]*)$/)
   if (!m) return html
   const [, pre, cls, rest, svg, open, body, close, tail] = m
   const w = svg.match(/ width="([\d.]+)ex"/), vb = svg.match(/viewBox="([-\d.]+) ([-\d.]+) ([\d.]+) ([\d.]+)"/)
@@ -37,7 +37,7 @@ export function breakable(html: string): string {
     return svg.replace(w[0], ` width="${((b - a) * k).toFixed(3)}ex"`).replace(vb[0], `viewBox="${a} ${vb[2]} ${+(b - a).toFixed(1)} ${vb[4]}"`)
       + open + body.slice(kids[i][0], kids[j - 1][1]) + close
   })
-  return pre + cls + ' brk' + rest + parts.join('') + tail
+  return pre + cls + ' brk' + rest + parts.join('<wbr>') + tail
 }
 
 /** Плагін markdown-it: лише для звичайних сторінок; екрани показу (slides/) лишаються як були. */
