@@ -143,6 +143,7 @@
 .nd .VPLocalNav .menu { padding: 10px 18px; } .nd .VPLocalNavOutlineDropdown { padding: 10px 18px; margin-left: auto; }
 .nd .VPLocalNavOutlineDropdown .items { top: 52px; left: auto; right: 0; width: min(340px, 100%); border: 0; border-radius: 22px; background: var(--uk-card); }
 .nd .VPLocalNavOutlineDropdown .header, .nd .VPLocalNavOutlineDropdown .outline { background: none; }
+.nd .VPLocalNavOutlineDropdown .outline-link { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.35; padding: 6px 0; }
 
 /* зміст сторінки праворуч */
 .nd .VPDocAsideOutline .content { border-left: 1.5px solid var(--vp-c-divider); }
