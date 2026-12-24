@@ -42,7 +42,7 @@ html.dk-on { overflow: hidden; font-size: 16px; }
 /* схема цілком, пояснення під нею */
 .dk .k-fig .dk-body { align-items: center; } .dk .k-fig .uk-sf, .dk .k-pic .uk-sf { margin: 0; }
 .dk .k-fig .dg { width: var(--w); height: auto; min-width: 0; display: block; font-family: var(--vp-font-family-base); overflow: visible; }
-.dk .k-fig ol.sf-steps { display: none; } .dk .k-fig .dk-note { font-size: 23px; text-align: center; max-width: 1080px; }
+.dk .k-fig ol.sf-steps { display: none; } .dk .k-fig .dk-note { font-size: 23px; text-align: center; max-width: 1080px; } .dk .k-fig .dk-note p { text-wrap: balance; }
 .dk .k-fig .dg text.k { font-size: 13px; letter-spacing: .04em; }
 
 /* числа, плитки, знімки */
