@@ -260,6 +260,7 @@ html:not(.dark) .dg circle + text[style*='fill:var(--vp-c-bg)'] { fill: #fff !im
 .nd .vp-doc mjx-container.brk > wbr { display: none; }
 @media (max-width: 767px) {
   .nd .vp-doc mjx-container.brk > wbr { display: inline; }
+  .nd .vp-doc mjx-container.brk > mjx-assistive-mml { width: 1px !important; height: 1px !important; }   /* копія для читалок з екрана не розтягує сторінку */
   .nd .vp-doc mjx-container.brk:not([display='true']) { display: inline; overflow: visible; }
   .nd .vp-doc mjx-container.brk[display='true'] { line-height: 2; }
 }
