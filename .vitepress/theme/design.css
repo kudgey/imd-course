@@ -1,7 +1,7 @@
 /* Новий вигляд сайту (24.12.2026) — за зразком конспекту Modern AI: нейтральне тло, білі картки з м’якою тінню
-   замість рамок, «скло» лише в шару керування, значок і колір у кожної лекції.
+   замість рамок, «скло» лише в шару керування, свій колір у кожної лекції.
    Кольори — змінними в :root (їх бере й показ), а все, що змінює розміри, — лише під .nd: цей клас має
-   звичайна сторінка, але не показ (/slides/NN), тож розкладка екранів показу лишається як була. */
+   звичайна сторінка, але не показ (/slides/NN), а вигляд екранів показу задає deck/deck.css на тих самих кольорах і тінях. */
 :root {
   --nd-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
   --nd-plex: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -42,8 +42,8 @@
 }
 .dark .nd, .dark .dk { --uk-accent-soft: color-mix(in srgb, var(--tc) 14%, var(--uk-card)); }
 
-/* Підписи схем і екрани показу підігнано під ширину IBM Plex Sans: системний шрифт на різних комп’ютерах різний. */
-.dk, .dg, .uk-sf svg, .lab svg { --vp-font-family-base: var(--nd-plex); }
+/* Підписи схем (на сторінці й у показі) підігнано під ширину IBM Plex Sans: системний шрифт на різних комп’ютерах різний. */
+.dg, .uk-sf svg, .lab svg { --vp-font-family-base: var(--nd-plex); }
 .uk-sf svg text, .lab svg text { font-family: var(--nd-plex); }
 .dg text.mono { font-family: var(--vp-font-family-mono); }
 
@@ -59,15 +59,6 @@
 .dark .dg rect[fill='#fff'] + text[style*='fill:var(--f-enc)'] { fill: #125bb0 !important; } .dark .dg rect[fill='#fff'] + text[style*='fill:var(--f-train)'] { fill: #5437c6 !important; } .dark .dg rect[fill='#fff'] + text[style*='fill:var(--f-out)'] { fill: #086a18 !important; } .dark .dg rect[fill='#fff'] + text[style*='fill:var(--f-unc)'] { fill: #7c5100 !important; } .dark .dg rect[fill='#fff'] + text[style*='fill:var(--f-cyan)'] { fill: #09667c !important; } .dark .dg rect[fill='#fff'] + text[style*='fill:var(--f-pink)'] { fill: #a22566 !important; }
 html:not(.dark) .dg circle + text[style*='fill:var(--vp-c-bg)'] { fill: #fff !important; }
 .lc-m, .lc-an.ok { color: var(--t-out) !important; } .bad .lc-m, .lc-an.no { color: var(--t-pink) !important; }
-
-/* значок: кольорова плитка з білим рисунком */
-.ic { display: inline-grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 9px; color: #fff;
-  background: linear-gradient(145deg, color-mix(in srgb, var(--tc) 82%, #fff), var(--tc) 45%, var(--tc2));
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 1px 3px color-mix(in srgb, var(--tc) 40%, transparent); }
-.ic svg { width: 62%; height: 62%; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-.ic svg .f { fill: currentColor; stroke: none; }
-.ic.xl { width: 84px; height: 84px; border-radius: 24px; box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .4), 0 14px 34px color-mix(in srgb, var(--tc) 38%, transparent); }
-.ic.xl svg { stroke-width: 1.6; }
 
 /* ===== звичайна сторінка ===== */
 .nd { position: relative; }
@@ -115,7 +106,6 @@ html:not(.dark) .dg circle + text[style*='fill:var(--vp-c-bg)'] { fill: #fff !im
 .nd .VPSidebarItem.level-1.is-active .link { background: color-mix(in srgb, var(--tc) 15%, transparent); }
 .nd .VPSidebarItem.level-1 .link .text { display: flex; align-items: center; gap: 10px; padding: 0; font-size: 15px; line-height: 1.27; font-weight: 540; color: var(--vp-c-text-1) !important; }
 .nd .VPSidebarItem.level-1.is-active .link .text { font-weight: 640; }
-.nd .VPSidebarItem .tx { min-width: 0; }
 
 @media (min-width: 960px) {
   .nd .VPSidebar { top: 76px; bottom: 16px; left: max(16px, calc((100vw - var(--vp-layout-max-width)) / 2 + 16px)); width: calc(var(--vp-sidebar-width) - 32px); padding: 12px 10px 20px; }
@@ -156,7 +146,7 @@ html:not(.dark) .dg circle + text[style*='fill:var(--vp-c-bg)'] { fill: #fff !im
 .nd .aside-curtain { display: none; }
 
 /* шапка лекції */
-.nd-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+.nd-head { display: flex; margin-bottom: 22px; }
 .nd-head .uk-pres-btn { margin: 0; }
 .nd .uk-pres-btn { min-height: 44px; padding: 0 20px; border-radius: 99px; font: 600 15px var(--nd-font); background: linear-gradient(120deg, color-mix(in srgb, var(--tc) 78%, #000), color-mix(in srgb, var(--tc2) 88%, #000)); }
 .nd .uk-pres-btn { white-space: nowrap; }
@@ -245,7 +235,6 @@ html:not(.dark) .dg circle + text[style*='fill:var(--vp-c-bg)'] { fill: #fff !im
   .nd .VPNavBar .wrapper { padding: 0 10px 0 12px; } .nd .VPNavBar .content-body { gap: 8px; }
   .nd .VPNavBarTitle .title { font-size: 14.5px; padding: 0 14px; }
   .nd .VPLocalNav > .container { margin: 0 12px; }
-  .nd .ic.xl { width: 68px; height: 68px; border-radius: 20px; }
   .nd .vp-doc h1 + p, .nd .uk-hero__lead { font-size: 18.5px; }
   .nd .vp-doc h2 { font-size: 25px; margin-top: 48px; }
   .nd .uk-sf { margin-left: -6px; margin-right: -6px; padding: 10px; border-radius: 24px; } .nd .uk-remind .uk-sf { margin: 6px 0 0; }
@@ -266,7 +255,6 @@ html:not(.dark) .dg circle + text[style*='fill:var(--vp-c-bg)'] { fill: #fff !im
 }
 
 @media print {
-  .nd .nd-head .ic { display: none; }
   .nd .vp-doc *, .nd .vp-doc { box-shadow: none !important; }
   .nd .aura, .nd .VPNav, .nd .VPLocalNav, .nd .VPSidebar, .nd .uk-pres-btn, .nd .VPDocFooter { display: none !important; }
   .nd .VPContent.has-sidebar { padding: 0; }

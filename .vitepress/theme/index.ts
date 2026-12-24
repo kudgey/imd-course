@@ -23,7 +23,6 @@ import StepFigure from './components/StepFigure.vue'
 import FigDefs from './components/FigDefs.vue'
 import Deck from './deck/Deck.vue'
 import Slide from './deck/Slide.vue'
-import { icon, lookKey } from '../look'
 
 // Віджети лекцій (*Lab.vue) реєструються автоматично за іменем файлу: новий віджет не
 // потребує правки цього файла. Реєстрація асинхронна — кожен віджет (код і імпортовані
@@ -41,7 +40,7 @@ const Layout = defineComponent({
           'layout-top': () => [h('div', { class: 'aura', 'aria-hidden': 'true' }), h(FigDefs)],
           'nav-bar-content-before': () => h(PanelToggle, { side: 'left' }),
           'nav-bar-content-after': () => h(PanelToggle, { side: 'right' }),
-          'doc-before': () => h('div', { class: 'nd-head' }, [h('span', { innerHTML: icon(lookKey(page.value.relativePath), 'xl') }), h(PresButton)]),
+          'doc-before': () => page.value.relativePath.startsWith('lectures/') ? h('div', { class: 'nd-head' }, [h(PresButton)]) : null,
           'layout-bottom': () => h(PresButton, { float: true }),
         })
   },

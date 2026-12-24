@@ -2,7 +2,6 @@
 /** Головна: карта курсу за розділами силабусу. Назви — з .vitepress/course.json. */
 import { withBase, useData } from 'vitepress'
 import course from '../../course.json'
-import { icon } from '../../look'
 
 const { theme } = useData()
 const published: string[] = theme.value.published ?? []
@@ -33,9 +32,9 @@ const [before, after] = course.title.split('медичних зображень'
       <h3>{{ b.name }}</h3>
       <p class="uk-block__lead">{{ b.lead }}</p>
       <div class="uk-tiles">
-        <component :is="published.includes(l.n) ? 'a' : 'div'" v-for="l in b.lectures" :key="l.n" class="uk-tile"
+        <component :is="published.includes(l.n) ? 'a' : 'div'" v-for="l in b.lectures" :key="l.n" class="uk-tile" :class="`t-${l.n}`"
           :href="published.includes(l.n) ? withBase(`/lectures/${l.n}`) : undefined">
-          <span class="uk-tile__top"><span v-html="icon(l.n)" /><span class="uk-tile__n">{{ l.n }}</span></span>
+          <span class="uk-tile__n">{{ l.n }}</span>
           <b>{{ l.t }}</b>
         </component>
       </div>
@@ -75,9 +74,7 @@ const [before, after] = course.title.split('медичних зображень'
 .uk-tile { display: flex; flex-direction: column; justify-content: space-between; gap: 20px; min-height: 156px; padding: 18px; border: 0; border-radius: 24px; background: var(--uk-card); box-shadow: var(--nd-shadow); color: var(--vp-c-text-1); text-decoration: none; transition: transform .25s cubic-bezier(.3, 1.3, .5, 1), box-shadow .25s; }
 a.uk-tile:hover { transform: translateY(-3px); color: var(--vp-c-text-1); box-shadow: 0 2px 4px rgba(0, 0, 0, .04), 0 18px 44px rgba(20, 20, 60, .13); }
 a.uk-tile:focus-visible { outline: 3px solid var(--uk-accent); outline-offset: 2px; }
-.uk-tile__top { display: flex; justify-content: space-between; align-items: flex-start; }
-.uk-tile__top :deep(.ic) { width: 46px; height: 46px; border-radius: 14px; }
-.uk-tile__n { font-size: 14px; font-weight: 540; color: var(--vp-c-text-3); font-variant-numeric: tabular-nums; }
+.uk-tile__n { font-size: 30px; line-height: 1; font-weight: 730; letter-spacing: -.03em; color: var(--tct); font-variant-numeric: tabular-nums; }
 .uk-tile b { font-size: 17px; line-height: 1.27; letter-spacing: -.012em; font-weight: 640; overflow-wrap: break-word; }
 .uk-sources { margin-top: 56px; padding: 24px 28px; border-radius: 28px; background: var(--uk-card); box-shadow: var(--nd-shadow); }
 .uk-sources h3 { margin: 0 0 10px; font-size: 20px; letter-spacing: -.015em; }

@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url'
 import course from './course.json'
 import { math } from './math'
 import { mathBreak } from './mathbreak'
-import { icon, lookKey } from './look'
+import { lookKey } from './look'
 
 // GitHub Pages у підкаталозі вимагає base='/<репозиторій>/'.
 // Задається змінною оточення, тому той самий код працює і на власному домені.
@@ -82,14 +82,14 @@ export default defineConfig({
     ],
     sidebar: [
       { text: 'Курс', items: [
-        { text: `${icon('home')}<span class="tx">Огляд і структура</span>`, link: '/' },
-        { text: `${icon('labs')}<span class="tx">Лабораторні роботи</span>`, link: '/labs' }
+        { text: 'Огляд і структура', link: '/' },
+        { text: 'Лабораторні роботи', link: '/labs' }
       ]},
       ...course.blocks.map(b => ({
         text: `Розділ ${b.code} · ${b.short}`,
         collapsed: false,
         items: b.lectures.map(l => ({
-          text: `${icon(l.n)}<span class="tx">${l.n} · ${l.t}</span>`,
+          text: `${l.n} · ${l.t}`,
           ...(published.includes(l.n) ? { link: `/lectures/${l.n}` } : {})
         }))
       })),
