@@ -75,3 +75,6 @@
 }
 @media print { .nd .vp-doc :is(.lb-btns, .lb-who, .lb-who__note, .lb-nav) { display: none; }
   .nd .vp-doc :is(.lb-role, .lb-steps > ol, .lb-links > ul) { box-shadow: none; } .nd .vp-doc .lb-step { break-inside: avoid; } }
+
+/* підпис рисунка з формулами приходить абзацом */
+.uk-figure__caption p { margin: 0; }

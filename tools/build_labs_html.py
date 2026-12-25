@@ -20,6 +20,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SEP = 'QSEPQ'
+# як звуться вузькі версії рисунків у Figure.vue цього курсу
+MOBILE = 'msrc' if 'msrc' in (ROOT / '.vitepress/theme/components/Figure.vue').read_text() else 'mobile'
 ROLE = {'A': 'a', 'B': 'b', 'C': 'c', 'разом': 'all'}
 
 
@@ -75,6 +77,19 @@ def formula(m):
     if not n:
         return f'\n\n$$\n{body.strip()}\n$$\n\n'
     return f'\n\n<div class="lb-eq" data-n="({n.strip().rstrip("}")})">\n\n$$\n{body.strip()}\n$$\n\n</div>\n\n'
+
+
+def plain(s):
+    """Формули в тексті alt — звичайними символами."""
+    def one(m):
+        t = re.sub(r'\\hat\{(\w)\}', '\\1\u0302', m[1].replace('{,}', ','))
+        for a, b in ((r'\varepsilon', 'ε'), (r'\gamma', 'γ'), (r'\sigma', 'σ'), (r'\mu', 'μ'), (r'\times', '×'), ('-', '−')):
+            t = t.replace(a, b)
+        t = re.sub(r'\\mathrm|[{}_]', '', t)
+        if '\\' in t:
+            raise SystemExit('plain(): невідома команда у підписі: ' + t)
+        return t
+    return re.sub(r'\\\((.*?)\\\)', one, s)
 
 
 def items(body):
@@ -265,9 +280,15 @@ class Lab:
         md = '\n\n'.join(out)
         for i, (file, cap) in enumerate(self.figs, 1):
             text = re.sub('</?p>', '', pandoc([cap], 'html')[0])
-            alt = html.escape(html.unescape(re.sub('<[^>]+>', '', text)), quote=True)
+            alt = html.escape(plain(html.unescape(re.sub('<[^>]+>', '', text))), quote=True)
             src = f'/figs/labs/{file or f"l{self.n}_tikz{i}"}.webp'
-            md = md.replace(f'QFIG{i}Q', f'<Figure src="{src}" alt="{alt}"><b>Рис. {i}.</b> {text}</Figure>')
+            small = src.replace('.webp', '-m.webp')          # вузька версія для телефона, якщо її намальовано (tools/lab_figs.py)
+            if (ROOT / 'public' / small[1:]).exists():
+                src += f'" {MOBILE}="{small}'
+            cap = f'<b>Рис. {i}.</b> {text}'
+            if r'\(' in text:          # формули у підписі: порожні рядки потрібні, щоб їх обробив markdown
+                cap = f'\n\n**Рис. {i}.** {pandoc([self.figs[i - 1][1]])[0]}\n\n'
+            md = md.replace(f'QFIG{i}Q', f'<Figure src="{src}" alt="{alt}">{cap}</Figure>')
         # «Л03» у тексті — посилання на лекцію, якщо вона є на сайті
         md = re.sub(r'(?<!\w)Л(\d\d)(?!\d)', lambda m: f'[{m[0]}](/lectures/{m[1]})' if (ROOT / f'lectures/{m[1]}.md').exists() else m[0], md)
         md = re.sub(r'\n{3,}', '\n\n', md)
