@@ -14,6 +14,6 @@ const rows = ([['Спочатку прочитайте', r.before], ['Продо
 <template>
   <nav v-if="rows.length" class="uk-rel" aria-label="Пов’язані лекції">
     <p v-for="[label, list] in rows" :key="label"><span>{{ label }}</span>
-      <a v-for="k in list" :key="k" class="uk-rel__a" :href="withBase(`/lectures/${k}`)">{{ k }} · {{ name[k] }}</a></p>
+      <a v-for="k in list" :key="k" class="uk-rel__a" :href="withBase(`/lectures/${k}`)">{{ +k }}. {{ name[k] }}</a></p>
   </nav>
 </template>

@@ -2,10 +2,12 @@
 /* Один екран повноекранного показу. Сторінки будує tools/build_slides.py з decks/slides/NN.md.
    Екран відкривається одразу цілим: покрокові схеми — лише на сторінці лекції (рішення користувача 24.12.2026). */
 import { computed, inject } from 'vue'
+import { useData } from 'vitepress'
 import { deckKey } from './state'
 
 const props = defineProps<{ n: number; total: number; kind: string; t: string; part?: string; lazy?: boolean; side?: boolean; w?: number; dense?: boolean }>()
 const deck = inject(deckKey)!
+const { frontmatter } = useData()
 const active = computed(() => deck.cur === props.n)
 // довгий заголовок — дрібніший, щоб лишатися одним рядком і не забирати висоту в схеми
 const size = computed(() => props.t.length > 64 ? 'xlong' : props.t.length > 50 ? 'long' : '')
@@ -17,6 +19,7 @@ const live = computed(() => !props.lazy || deck.seen[props.n])
     <div class="dk-slide" :class="[`k-${kind}`, { side, dense }]">
       <header v-if="kind !== 'title'"><p>{{ part }}</p><h2 :class="size">{{ t }}</h2></header>
       <div class="dk-body vp-doc" :style="w ? { '--w': `${w}px` } : undefined">
+        <p v-if="kind === 'title'" class="dk-num">Лекція {{ +frontmatter.lecture }}</p>
         <slot v-if="live" />
         <p v-else class="dk-later">Інтерактивна схема</p>
       </div>

@@ -5,6 +5,7 @@ import './style.css'
 import './figures.css'
 import './look.css'
 import './design.css'
+import './common.css'      // спільний вигляд чотирьох курсів, останнім
 
 import Figure from './components/Figure.vue'
 import RunOutput from './components/RunOutput.vue'
@@ -34,15 +35,14 @@ const labs = import.meta.glob('./components/*Lab.vue') as Record<string, () => P
 // Повноекранний показ лекції — окрема сторінка /slides/NN зі своїм макетом (layout: deck).
 const Layout = defineComponent({
   setup() {
-    const { frontmatter, page } = useData()
+    const { frontmatter } = useData()
     return () => frontmatter.value.layout === 'deck'
       ? h(Deck)
       : h(DefaultTheme.Layout, null, {
           'layout-top': () => [h('div', { class: 'aura', 'aria-hidden': 'true' }), h(FigDefs)],
           'nav-bar-content-before': () => h(PanelToggle, { side: 'left' }),
           'nav-bar-content-after': () => h(PanelToggle, { side: 'right' }),
-          'doc-before': () => page.value.relativePath.startsWith('lectures/') ? h('div', { class: 'nd-head' }, [h(PresButton)]) : null,
-          'layout-bottom': () => h(PresButton, { float: true }),
+          'doc-before': () => h(PresButton),
         })
   },
 })

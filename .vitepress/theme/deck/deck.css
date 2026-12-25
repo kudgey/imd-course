@@ -47,7 +47,7 @@ html.dk-on { overflow: hidden; font-size: 16px; }
 .dk .k-title { grid-template-rows: minmax(0, 1fr); }
 .dk .k-title .dk-body { justify-content: center; gap: 14px; }
 .dk .k-title h1 { margin: 0; padding: 0; font-size: 82px; line-height: 1.02; font-weight: 750; letter-spacing: -.038em; text-wrap: balance; } .dk .k-title .dk-body:has(h1 + p) h1 { margin-bottom: 4px; }
-.dk .k-title p { max-width: 1000px; font-size: 29px; line-height: 1.32; color: var(--f-text-2); } .dk .k-title .dk-pics { margin-top: 26px; } .dk .k-title .dk-pics img { max-height: 290px; object-fit: contain; }
+.dk .k-title p { max-width: 1000px; font-size: 29px; line-height: 1.32; color: var(--f-text-2); } .dk .k-title .dk-pics { margin-top: 26px; } .dk .k-title .dk-pics img { max-height: 240px; object-fit: contain; }
 
 /* схема цілком, пояснення під нею */
 .dk .k-fig .dk-body { align-items: center; } .dk .k-fig .uk-sf, .dk .k-pic .uk-sf { margin: 0; }
@@ -149,3 +149,6 @@ html.dk-on { overflow: hidden; font-size: 16px; }
   html.dk-on { overflow: visible; } .dk-stage, .dk-stage > div, .dk-stage > div > div { height: auto; } .dk { position: static; overflow: visible; background: none; } .dk-nav, .dk-bar, .dk-parts, .dk-black, .dk-turn { display: none !important; }
   .dk-cell { position: relative; display: block !important; width: 1280px; height: 720px; break-after: page; overflow: hidden; } .dk-slide { transform: none; left: 0; top: 0; margin: 0; animation: none; }
 }
+
+/* місце номера екрана (common.css) за полями цього макета */
+.dk { --dk-top: 20px; --dk-side: 44px; --dk-gap: 3px; }

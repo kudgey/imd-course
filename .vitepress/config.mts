@@ -81,7 +81,7 @@ export default defineConfig({
     slides,
     outline: { level: [2, 2], label: 'На цій сторінці' },
     nav: [
-      ...(published.length ? [{ text: 'Лекції', link: `/lectures/${published[0]}` }] : []),
+      ...(published.length ? [{ text: 'Лекції', link: `/lectures/${published[0]}`, activeMatch: '^/lectures/' }] : []),
       { text: 'Лабораторні', link: '/labs' }
     ],
     sidebar: [
@@ -98,7 +98,7 @@ export default defineConfig({
         }))
       })),
     ],
-    docFooter: { prev: 'Попередня', next: 'Наступна' },
+    docFooter: { prev: 'Попередня лекція', next: 'Наступна лекція' },
     darkModeSwitchLabel: 'Тема',
     lightModeSwitchTitle: 'Світла тема',
     darkModeSwitchTitle: 'Темна тема',

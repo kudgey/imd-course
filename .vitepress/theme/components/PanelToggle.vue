@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /* Кнопка у верхній смузі: згортає меню лекцій (left) або зміст сторінки (right).
    Стан — клас на <html> і запис у localStorage; до першого малювання клас ставить скрипт у <head>
-   (config.ts), тож згорнуте меню не блимає. Де кнопка видна й як змінюється ширина — style.css. */
+   (config.mts), тож згорнуте меню не блимає. Де кнопка видна й як змінюється ширина — common.css. */
 import { computed, onMounted, ref } from 'vue'
 
 const props = defineProps<{ side: 'left' | 'right' }>()
@@ -29,5 +29,6 @@ function toggle() {
       <path :d="side === 'left' ? 'M9 4v16' : 'M15 4v16'" />
       <path :d="(side === 'left') === hidden ? 'M13.5 9.5 16 12l-2.5 2.5' : 'M16 9.5 13.5 12l2.5 2.5'" :transform="side === 'right' ? 'translate(-6 0)' : undefined" />
     </svg>
+    {{ side === 'left' ? 'Меню' : 'Зміст' }}
   </button>
 </template>
