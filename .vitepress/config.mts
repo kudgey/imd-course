@@ -5,6 +5,7 @@ import course from './course.json'
 import { math } from './math'
 import { mathBreak } from './mathbreak'
 import { lookKey } from './look'
+import { labsMenu } from './labs'
 import { relLinks } from './rellinks'
 
 // GitHub Pages у підкаталозі вимагає base='/<репозиторій>/'.
@@ -82,9 +83,9 @@ export default defineConfig({
     outline: { level: [2, 2], label: 'На цій сторінці' },
     nav: [
       ...(published.length ? [{ text: 'Лекції', link: `/lectures/${published[0]}`, activeMatch: '^/lectures/' }] : []),
-      { text: 'Лабораторні', link: '/labs' }
+      { text: 'Лабораторні', link: '/labs', activeMatch: '^/labs' }
     ],
-    sidebar: [
+    sidebar: labsMenu([
       { text: 'Курс', items: [
         { text: 'Огляд і структура', link: '/' },
         { text: 'Лабораторні роботи', link: '/labs' }
@@ -97,7 +98,7 @@ export default defineConfig({
           ...(published.includes(l.n) ? { link: `/lectures/${l.n}` } : {})
         }))
       })),
-    ],
+    ]),
     docFooter: { prev: 'Попередня лекція', next: 'Наступна лекція' },
     darkModeSwitchLabel: 'Тема',
     lightModeSwitchTitle: 'Світла тема',

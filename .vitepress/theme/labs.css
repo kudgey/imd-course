@@ -1,0 +1,77 @@
+/* Сторінки лабораторних (labs.md, labs/NN.md). Файл ОДНАКОВИЙ у чотирьох курсах, підключається після common.css.
+   Кольори — змінні теми; ролі A, B, C мають власні кольори, спільні кроки нейтральні. */
+.nd { --lb-a: #0866c5; --lb-b: #8a3fb8; --lb-c: #1d7044; --lb-all: #5a5a62; }
+.dark .nd { --lb-a: #6cb0f7; --lb-b: #cb92ec; --lb-c: #7cc79f; --lb-all: #b0b0b8; }
+.nd [data-r='a'] { --lb: var(--lb-a); } .nd [data-r='b'] { --lb: var(--lb-b); } .nd [data-r='c'] { --lb: var(--lb-c); } .nd [data-r='all'] { --lb: var(--lb-all); }
+
+/* під заголовком */
+.nd .vp-doc .lb-head { margin: 4px 0 0; }
+.nd .vp-doc .lb-facts { font-size: 16px; line-height: 1.5; color: var(--vp-c-text-2); }
+.nd .vp-doc .lb-btns { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 0; }
+.nd .vp-doc a.lb-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 99px; font: 600 15px/1.2 var(--nd-font); text-decoration: none;
+  color: var(--vp-c-text-1); background: var(--uk-card); box-shadow: var(--nd-shadow); }
+.nd .vp-doc a.lb-btn:hover { color: var(--uk-accent); }
+.nd .vp-doc a.lb-btn.is-main { color: #fff; background: linear-gradient(120deg, color-mix(in srgb, var(--tc) 72%, #000), color-mix(in srgb, var(--tc2) 84%, #000)); }
+.nd .vp-doc a.lb-btn.is-main:hover { color: #fff; filter: brightness(1.07); }
+.nd .vp-doc a.lb-btn:focus-visible, .nd .vp-doc .lb-who button:focus-visible, .nd .vp-doc .lb-nav a:focus-visible { outline: 3px solid var(--uk-accent); outline-offset: 3px; }
+
+/* мітка учасника */
+.nd .vp-doc .lb-r { display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 26px; padding: 0 8px; border-radius: 99px; font: 680 13.5px/1 var(--nd-font);
+  color: var(--lb); background: color-mix(in srgb, var(--lb) 13%, var(--uk-card)); }
+
+/* ролі бригади */
+.nd .vp-doc .lb-roles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 22px 0; }
+.nd .vp-doc .lb-role { padding: 20px 20px 22px; border-radius: 22px; background: var(--uk-card); box-shadow: var(--nd-shadow); }
+.nd .vp-doc .lb-role p { margin: 0; font-size: 15.5px; line-height: 1.55; }
+.nd .vp-doc .lb-role .lb-role__h { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin-bottom: 8px; font-size: 17px; line-height: 1.3; }
+
+/* кроки */
+.nd .vp-doc .lb-who { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; }
+.nd .vp-doc .lb-who button { min-height: 40px; padding: 0 16px; border-radius: 99px; font: 560 14.5px/1 var(--nd-font); color: var(--vp-c-text-1); background: var(--uk-card); box-shadow: var(--nd-shadow); cursor: pointer; }
+.nd .vp-doc .lb-who button[aria-pressed='true'] { color: var(--uk-card); background: var(--vp-c-text-1); }
+.nd .vp-doc .lb-who__note { margin: 12px 0 0; font-size: 14.5px; color: var(--vp-c-text-2); }
+.nd .vp-doc .lb-steps > ol { list-style: none; margin: 18px 0 0; padding: 6px 26px; border-radius: 22px; background: var(--uk-card); box-shadow: var(--nd-shadow); }
+.nd .vp-doc .lb-step { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 0 12px; margin: 0; padding: 20px 0; }
+.nd .vp-doc .lb-step + .lb-step { border-top: 1px solid var(--vp-c-divider); }
+.nd .vp-doc .lb-step__m { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.nd .vp-doc .lb-n { font: 700 24px/1.15 var(--nd-font); letter-spacing: -.02em; font-variant-numeric: tabular-nums; color: var(--uk-accent); }
+.nd .vp-doc .lb-step__t > p { margin: 0; } .nd .vp-doc .lb-step__t > * + * { margin-top: 10px; }
+@media screen {
+  .nd .lb-steps[data-who='a'] .lb-step:is([data-r='b'], [data-r='c']), .nd .lb-steps[data-who='b'] .lb-step:is([data-r='a'], [data-r='c']), .nd .lb-steps[data-who='c'] .lb-step:is([data-r='a'], [data-r='b']) { display: none; }
+}
+
+/* посилання, запитання, література */
+.nd .vp-doc .lb-links > ul { list-style: none; margin: 18px 0 0; padding: 6px 26px; border-radius: 22px; background: var(--uk-card); box-shadow: var(--nd-shadow); }
+.nd .vp-doc .lb-links li { margin: 0; padding: 13px 0; line-height: 1.5; overflow-wrap: anywhere; }
+.nd .vp-doc .lb-links li + li { border-top: 1px solid var(--vp-c-divider); }
+.nd .vp-doc .lb-q > ol { margin: 18px 0 0; padding: 0 0 0 34px; }
+.nd .vp-doc .lb-q li { margin: 0; padding: 8px 0 8px 6px; }
+.nd .vp-doc .lb-lit > ol { margin: 14px 0 0; padding: 0 0 0 34px; }
+.nd .vp-doc .lb-lit li { margin: 0; padding: 5px 0 5px 6px; font-size: 15px; line-height: 1.55; color: var(--vp-c-text-2); overflow-wrap: anywhere; }
+
+/* формула з номером: номер стоїть праворуч, довга формула гортається у своїй картці */
+.nd .vp-doc .lb-eq { display: flex; align-items: center; gap: 12px; margin: 22px 0; padding: 18px 22px; border-radius: 22px; background: var(--uk-card); box-shadow: var(--nd-shadow); }
+.nd .vp-doc .lb-eq::after { content: attr(data-n); flex-shrink: 0; font-size: 16px; color: var(--vp-c-text-2); }
+.nd .vp-doc .lb-eq > mjx-container[jax='SVG'][display='true'] { flex: 1; min-width: 0; margin: 0 !important; padding: 0; border-radius: 0; background: none; box-shadow: none; overflow-x: auto; overflow-y: hidden; }
+
+/* сусідні роботи */
+.nd .vp-doc .lb-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 64px 0 0; }
+.nd .vp-doc .lb-nav a { display: flex; flex-direction: column; gap: 4px; padding: 18px 20px 20px; border-radius: 22px; text-decoration: none; color: var(--vp-c-text-1); background: var(--uk-card); box-shadow: var(--nd-shadow); }
+.nd .vp-doc .lb-nav a.next { grid-column: 2; text-align: right; }
+.nd .vp-doc .lb-nav span { font-size: 13.5px; color: var(--vp-c-text-2); } .nd .vp-doc .lb-nav b { font-size: 16px; line-height: 1.3; font-weight: 600; }
+.nd .vp-doc .lb-nav a:hover b { color: var(--uk-accent); }
+
+@media (max-width: 760px) {
+  .nd .vp-doc .lb-roles { grid-template-columns: 1fr; gap: 10px; }
+  .nd .vp-doc .lb-role .lb-role__h { flex-direction: row; align-items: center; }
+}
+@media (max-width: 640px) {
+  .nd .vp-doc :is(.lb-steps > ol, .lb-links > ul) { padding: 2px 18px; }
+  .nd .vp-doc .lb-step { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 18px 0; }
+  .nd .vp-doc .lb-step__m { flex-direction: row; align-items: center; gap: 10px; }
+  .nd .vp-doc .lb-who { display: grid; grid-template-columns: 1fr 1fr; }
+  .nd .vp-doc .lb-nav { grid-template-columns: 1fr; gap: 10px; } .nd .vp-doc .lb-nav a.next { grid-column: 1; }
+  .nd .vp-doc :is(.lb-q, .lb-lit) > ol { padding-left: 26px; }
+}
+@media print { .nd .vp-doc :is(.lb-btns, .lb-who, .lb-who__note, .lb-nav) { display: none; }
+  .nd .vp-doc :is(.lb-role, .lb-steps > ol, .lb-links > ul) { box-shadow: none; } .nd .vp-doc .lb-step { break-inside: avoid; } }

@@ -1,0 +1,37 @@
+[
+  {
+    "n": 1,
+    "title": "Робота з DICOM/NIfTI та попередня обробка медичних зображень",
+    "team": false,
+    "steps": 8,
+    "questions": 5
+  },
+  {
+    "n": 2,
+    "title": "Класифікація медичних зображень із використанням CNN та transfer learning",
+    "team": false,
+    "steps": 7,
+    "questions": 5
+  },
+  {
+    "n": 3,
+    "title": "Сегментація медичних зображень за допомогою U-Net/nnU-Net-подібних моделей",
+    "team": false,
+    "steps": 7,
+    "questions": 5
+  },
+  {
+    "n": 4,
+    "title": "Vision-language models: поєднання медичного зображення з клінічним описом",
+    "team": false,
+    "steps": 7,
+    "questions": 5
+  },
+  {
+    "n": 5,
+    "title": "Прототип системи комп’ютерної діагностики та валідаційний звіт",
+    "team": false,
+    "steps": 7,
+    "questions": 5
+  }
+]
