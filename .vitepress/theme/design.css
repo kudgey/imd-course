@@ -284,12 +284,16 @@ html.uk-noleft .nd::before { display: none; }
 .nd .VPNavBar::before { inset: 0 0 -26px; opacity: 1; background: linear-gradient(color-mix(in srgb, var(--vp-c-bg) 78%, transparent) 40%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); -webkit-mask: linear-gradient(#000 58%, transparent); mask: linear-gradient(#000 58%, transparent); }
 .nd .VPNavBar.top::before { opacity: 0; }
 /* випадне й пошук: щільне скло, бо всередині текст */
-.nd .VPMenu, .nd .VPLocalNavOutlineDropdown .items, .VPLocalSearchBox .shell { background: var(--g-thick); border: 1px solid transparent; box-shadow: var(--g-rim), var(--g-drop); -webkit-backdrop-filter: blur(30px) saturate(1.8); backdrop-filter: blur(30px) saturate(1.8); }
-.VPLocalSearchBox .shell { border-radius: 26px; padding: 14px; } .VPLocalSearchBox .search-bar { border-radius: 99px; border-color: transparent; background: color-mix(in srgb, var(--vp-c-text-1) 6%, transparent); }
-.VPLocalSearchBox .result { border-radius: 16px; background: none; }
-@media (max-width: 959px) { .nd .VPSidebar { background: color-mix(in srgb, var(--uk-card) 72%, transparent); -webkit-backdrop-filter: blur(30px) saturate(1.8); backdrop-filter: blur(30px) saturate(1.8); } }
+.nd .VPMenu, .nd .VPLocalNavOutlineDropdown .items, html body .VPLocalSearchBox .shell { background: var(--g-thick); border: 1px solid transparent; box-shadow: var(--g-rim), var(--g-drop); -webkit-backdrop-filter: blur(30px) saturate(1.8); backdrop-filter: blur(30px) saturate(1.8); }
+html body .VPLocalSearchBox .shell { border-radius: 26px; padding: 14px; }
+html body .VPLocalSearchBox .search-bar { border: 1px solid transparent; border-radius: 99px; padding: 2px 16px; background: color-mix(in srgb, var(--vp-c-text-1) 6%, transparent); }
+html body .VPLocalSearchBox .search-bar:focus-within { box-shadow: 0 0 0 2px var(--uk-accent); }
+html body .VPLocalSearchBox .result { border: 0; border-radius: 14px; background: none; }
+html body .VPLocalSearchBox .result.selected { background: color-mix(in srgb, var(--vp-c-text-1) 8%, transparent); }
+html body .VPLocalSearchBox .result > div { margin: 9px 14px; }
+@media (max-width: 959px) { .nd .VPSidebar { background: color-mix(in srgb, var(--uk-card) 82%, transparent); -webkit-backdrop-filter: blur(30px) saturate(1.8); backdrop-filter: blur(30px) saturate(1.8); } }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
-  .nd .VPSidebar, .nd .VPNavBarTitle .title, .nd .VPNavBarSearchButton, .nd .VPNavBarSearch .DocSearch-Button, .nd .VPNavBarMenu, .nd .VPNavBarAppearance, .nd .uk-panel-btn, .nd .VPNavBarHamburger, .nd .VPNavBarExtra > .button, .nd .VPLocalNav > .container::before, .nd .VPMenu, .nd .VPLocalNavOutlineDropdown .items, .VPLocalSearchBox .shell {
+  .nd .VPSidebar, .nd .VPNavBarTitle .title, .nd .VPNavBarSearchButton, .nd .VPNavBarSearch .DocSearch-Button, .nd .VPNavBarMenu, .nd .VPNavBarAppearance, .nd .uk-panel-btn, .nd .VPNavBarHamburger, .nd .VPNavBarExtra > .button, .nd .VPLocalNav > .container::before, .nd .VPMenu, .nd .VPLocalNavOutlineDropdown .items, html body .VPLocalSearchBox .shell {
     background: var(--uk-card) !important; border-color: var(--vp-c-border) !important; -webkit-backdrop-filter: none; backdrop-filter: none; }
   .nd::before { display: none; } .nd .VPNavBar::before { background: var(--vp-c-bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
   .nd .VPSidebarItem.level-1.is-active .link { background: var(--uk-fill); }
