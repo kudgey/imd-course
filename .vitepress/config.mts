@@ -73,7 +73,9 @@ export default defineConfig({
   head: [
     // Згорнуті бічні меню (PanelToggle.vue): клас ставимо до першого малювання сторінки.
     ['script', {}, `try{for(const c of ['uk-noleft','uk-noright'])localStorage.getItem(c)&&document.documentElement.classList.add(c)}catch{}`],
+    ['link', { rel: 'icon', href: base + 'favicon.ico', sizes: '32x32' }],
     ['link', { rel: 'icon', type: 'image/svg+xml', href: base + 'favicon.svg' }],
+    ['link', { rel: 'apple-touch-icon', href: base + 'apple-touch-icon.png' }],
     ['meta', { name: 'theme-color', content: '#f5f5f7' }],
     ['meta', { property: 'og:title', content: course.title }],
   ],

@@ -1,8 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="7" fill="#1B1B27"/>
-  <!-- дві легені на рентгенограмі й рамка знахідки: найкоротший опис курсу -->
-  <path d="M16 6 V13" stroke="#3D4EC4" stroke-width="2.2" stroke-linecap="round"/>
-  <path d="M14.6 9.5 C10.5 9.5 6.8 14.5 6.8 21 C6.8 24.6 8.6 26 10.8 26 C13.4 26 14.6 24.2 14.6 21.6 Z" fill="#fff"/>
-  <path d="M17.4 9.5 C21.5 9.5 25.2 14.5 25.2 21 C25.2 24.6 23.4 26 21.2 26 C18.6 26 17.4 24.2 17.4 21.6 Z" fill="#fff"/>
-  <rect x="18.6" y="14.6" width="5.2" height="5.2" rx="1" fill="none" stroke="#B4531F" stroke-width="1.9"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop stop-color="#e0457b"/><stop offset="1" stop-color="#9a45d6"/></linearGradient><linearGradient id="b" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop stop-color="#fff"/><stop offset="1" stop-color="#fbdcec"/></linearGradient></defs>
+  <!-- легені та знахідка на знімку; з цього файлу зроблено favicon.ico і apple-touch-icon.png -->
+  <rect width="64" height="64" rx="15" fill="url(#b)"/><path d="M32 13V24" stroke="url(#g)" stroke-width="5" stroke-linecap="round"/><path d="M28.5 23.5C28.5 19 25 17.5 22 20.5C16 26.5 12.5 35 12.5 43C12.5 49 16 51.5 20.5 50C26 48 28.5 45.5 28.5 40Z" fill="url(#g)"/><path fill-rule="evenodd" d="M35.5 23.5C35.5 19 39 17.5 42 20.5C48 26.5 51.5 35 51.5 43C51.5 49 48 51.5 43.5 50C38 48 35.5 45.5 35.5 40ZM43 31.7a4.8 4.8 0 1 0 .01 0Z" fill="url(#g)"/>
 </svg>
