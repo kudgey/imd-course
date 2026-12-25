@@ -6,6 +6,7 @@ import { math } from './math'
 import { mathBreak } from './mathbreak'
 import { lookKey } from './look'
 import { labsMenu } from './labs'
+import { ogHead, ogText } from './og'
 import { relLinks } from './rellinks'
 
 // GitHub Pages у підкаталозі вимагає base='/<репозиторій>/'.
@@ -48,7 +49,9 @@ export default defineConfig({
   base,
   cleanUrls: true,
   // Клас сторінки: nd — новий вигляд, t-NN — кольори лекції (theme/look.css). Для показу клас ставить Deck.vue.
+  transformHead: ({ pageData }) => ogHead(pageData),
   transformPageData(page) {
+    page.description = ogText(page)
     if (page.frontmatter.layout !== 'deck') page.frontmatter.pageClass = `nd t-${lookKey(page.relativePath)}`
     // Нижні картки ведуть лише від лекції до лекції: перед першою і на сторінці лабораторних їх немає.
     if (page.relativePath === 'lectures/01.md' || page.relativePath === 'labs.md') page.frontmatter.prev = false
@@ -77,7 +80,6 @@ export default defineConfig({
     ['link', { rel: 'icon', type: 'image/svg+xml', href: base + 'favicon.svg' }],
     ['link', { rel: 'apple-touch-icon', href: base + 'apple-touch-icon.png' }],
     ['meta', { name: 'theme-color', content: '#f5f5f7' }],
-    ['meta', { property: 'og:title', content: course.title }],
   ],
   themeConfig: {
     published,
