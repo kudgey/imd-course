@@ -5,6 +5,7 @@ import course from './course.json'
 import { math } from './math'
 import { mathBreak } from './mathbreak'
 import { lookKey } from './look'
+import { relLinks } from './rellinks'
 
 // GitHub Pages у підкаталозі вимагає base='/<репозиторій>/'.
 // Задається змінною оточення, тому той самий код працює і на власному домені.
@@ -48,6 +49,9 @@ export default defineConfig({
   // Клас сторінки: nd — новий вигляд, t-NN — кольори лекції (theme/look.css). Для показу клас ставить Deck.vue.
   transformPageData(page) {
     if (page.frontmatter.layout !== 'deck') page.frontmatter.pageClass = `nd t-${lookKey(page.relativePath)}`
+    // Нижні картки ведуть лише від лекції до лекції: перед першою і на сторінці лабораторних їх немає.
+    if (page.relativePath === 'lectures/01.md' || page.relativePath === 'labs.md') page.frontmatter.prev = false
+    if (page.relativePath === 'labs.md') page.frontmatter.next = false
   },
   srcExclude: ['README.md'],
   // .ipynb і .py лежать у public/ як файли для завантаження (шаблон звіту, скрипт для студентів);
@@ -60,7 +64,7 @@ export default defineConfig({
   router: { prefetchLinks: false },
   markdown: {
     math,
-    config: mathBreak,
+    config: md => { mathBreak(md); relLinks(md) },
     lineNumbers: true,
     theme: { light: 'github-light', dark: 'github-dark' },
     image: { lazyLoading: true }

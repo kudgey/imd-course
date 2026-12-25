@@ -12,6 +12,7 @@ import CodeFold from './components/CodeFold.vue'
 import PresButton from './components/PresButton.vue'
 import PanelToggle from './components/PanelToggle.vue'
 import CourseHome from './components/CourseHome.vue'
+import RelLinks from './components/RelLinks.vue'
 import Materials from './components/Materials.vue'
 import Cards from './components/Cards.vue'
 import Steps from './components/Steps.vue'
@@ -62,6 +63,7 @@ export default {
     app.component('RunOutput', RunOutput)
     app.component('CodeFold', CodeFold)
     app.component('CourseHome', CourseHome)
+    app.component('RelLinks', RelLinks)
     app.component('Materials', Materials)
     app.component('Cards', Cards)
     app.component('Steps', Steps)
