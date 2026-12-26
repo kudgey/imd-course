@@ -6,6 +6,7 @@ import { math } from './math'
 import { mathBreak } from './mathbreak'
 import { lookKey } from './look'
 import { labsMenu } from './labs'
+import { selfcheck } from './selfcheck'
 import { ogHead, ogText } from './og'
 import { relLinks } from './rellinks'
 
@@ -68,7 +69,7 @@ export default defineConfig({
   router: { prefetchLinks: false },
   markdown: {
     math,
-    config: md => { mathBreak(md); relLinks(md) },
+    config: md => { mathBreak(md); relLinks(md); selfcheck(md) },
     lineNumbers: true,
     theme: { light: 'github-light', dark: 'github-dark' },
     image: { lazyLoading: true }

@@ -15,6 +15,7 @@ import PresButton from './components/PresButton.vue'
 import LabHead from './components/LabHead.vue'
 import LabLinks from './components/LabLinks.vue'
 import LabNav from './components/LabNav.vue'
+import LabRel from './components/LabRel.vue'
 import LabSteps from './components/LabSteps.vue'
 import PanelToggle from './components/PanelToggle.vue'
 import CourseHome from './components/CourseHome.vue'
@@ -66,6 +67,7 @@ export default {
     app.component('LabHead', LabHead)
     app.component('LabLinks', LabLinks)
     app.component('LabNav', LabNav)
+    app.component('LabRel', LabRel)
     app.component('LabSteps', LabSteps)
     app.component('StepFigure', StepFigure)
     app.component('Slide', Slide)
