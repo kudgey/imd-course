@@ -101,6 +101,8 @@ html.dk-on { overflow: hidden; font-size: 16px; }
 .dk .dk-plan { margin: 0 -24px; } .dk .vp-doc .dk-plan ol { list-style: none; padding: 0; counter-reset: p; grid-template-rows: repeat(var(--r), minmax(92px, auto)); grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 14px 18px; }
 .dk .vp-doc .dk-plan li { counter-increment: p; position: relative; align-content: center; padding: 14px 24px 14px 88px; border-radius: 26px; background: var(--card); box-shadow: var(--nd-shadow); font-size: 24px; line-height: 1.3; } .dk .vp-doc .dk-plan li:has(> span) { color: var(--f-text-2); font-size: 23px; } .dk .vp-doc .dk-plan li:has(> span) > strong { display: block; color: var(--f-text); font-size: 26px; letter-spacing: -.018em; } .dk .vp-doc .dk-plan li > span { display: block; }
 .dk .vp-doc .dk-plan li::before { content: counter(p); position: absolute; left: 20px; top: calc(50% - 24px); width: 48px; height: 48px; border-radius: 15px; display: grid; place-items: center; font: 700 23px var(--nd-font); color: var(--tct); background: var(--uk-accent-soft); }
+/* той самий план посеред лекції: видно, де ми зараз */
+.dk .vp-doc .dk-plan.is-now li:not(.now) { opacity: .42; } .dk .vp-doc .dk-plan.is-now li.now { box-shadow: 0 0 0 3px var(--uk-accent), var(--nd-shadow); }
 
 /* віджети: ті самі, що в лекції, лише більші; полотно спільне, тож власних рамок у них немає */
 .dk .k-widget .dk-body { justify-content: center; gap: 10px; padding: 14px 24px; } .dk .k-widget .dk-body > p { font-size: 24px; line-height: 1.3; } .dk .k-widget .uk-sf { margin: 0; } .dk .k-widget .dk-zoom { zoom: var(--z, 1.35); } .dk .k-widget .kl { max-width: 1000px; margin: 0 auto; } .dk .kl .kl-tabs { justify-content: center; }
