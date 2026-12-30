@@ -29,7 +29,7 @@ const err = computed(() => {
       </div>
       <div class="mc-side">
         <label class="mc-ctl"><span>Поріг: <b>{{ n(row.t, 2) }}</b></span>
-          <input v-model.number="k" type="range" min="0" :max="rows.length - 1" step="1" aria-label="Поріг імовірності" /></label>
+          <input v-model.number="k" type="range" min="0" :max="rows.length - 1" step="1" aria-label="Поріг імовірності" :aria-valuetext="n(row.t, 2)" /></label>
         <label class="mc-chk"><input v-model="tidy" type="checkbox" /><span>лишити дві найбільші частини й заповнити дірки</span></label>
         <div class="mc-out">
           <div class="d"><b>{{ n(now.dice, 3) }}</b>Dice</div>

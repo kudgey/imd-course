@@ -55,6 +55,13 @@ function move(e: PointerEvent) {
   const r = (e.currentTarget as HTMLElement).getBoundingClientRect(), lim = (v: number) => Math.max(0, Math.min(N - 3, Math.round(v * N) - 1))
   px.value = lim((e.clientX - r.left) / r.width); py.value = lim((e.clientY - r.top) / r.height)
 }
+function arrows(e: KeyboardEvent) {
+  const d = ({ ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] } as Record<string, number[]>)[e.key]
+  if (!d) return
+  e.preventDefault(); e.stopPropagation()
+  const lim = (v: number) => Math.max(0, Math.min(N - 3, v)), k = e.shiftKey ? 10 : 1
+  px.value = lim(px.value + d[0] * k); py.value = lim(py.value + d[1] * k)
+}
 watch(which, load); watch(kn, paint); onMounted(load)
 const mark = computed(() => ({ left: `${(px.value / N) * 100}%`, top: `${(py.value / N) * 100}%` }))
 </script>
@@ -64,7 +71,7 @@ const mark = computed(() => ({ left: `${(px.value / N) * 100}%`, top: `${(py.val
     <div class="kl-tabs" role="group" aria-label="Знімок"><button v-for="(p, i) in pics" :key="p[1]" type="button" class="sf-btn" :class="{ primary: i === which }" :aria-pressed="i === which" @click="which = i">{{ p[0] }}</button></div>
     <div class="kl-tabs" role="group" aria-label="Ядро"><button v-for="(k, i) in kernels" :key="k.t" type="button" class="sf-btn" :class="{ primary: i === kn }" :aria-pressed="i === kn" @click="kn = i">{{ k.t }}</button></div>
     <div class="kl-row">
-      <figure><div class="kl-pic" @pointermove="move" @pointerdown="move"><canvas ref="src" :width="N" :height="N" role="img" :aria-label="pics[which][0]" /><i :style="mark" /></div><figcaption>знімок: ведіть віконце мишею</figcaption></figure>
+      <figure><div class="kl-pic" tabindex="0" role="group" aria-label="Віконце 3 × 3: рухайте стрілками" @keydown="arrows" @pointermove="move" @pointerdown="move"><canvas ref="src" :width="N" :height="N" role="img" :aria-label="pics[which][0]" /><i :style="mark" /></div><figcaption>знімок: ведіть віконце мишею або стрілками</figcaption></figure>
       <div class="kl-calc">
         <div class="kl-m"><span v-for="(v, i) in win" :key="i" :style="{ background: `rgb(${v},${v},${v})`, color: v > 130 ? '#111' : '#fff' }">{{ v }}</span></div>
         <b>×</b>

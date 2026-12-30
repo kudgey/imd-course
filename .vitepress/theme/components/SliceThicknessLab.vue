@@ -33,7 +33,7 @@ const tile = (key: 'small' | 'big') => ({
       </figure>
     </div>
     <label class="st-ctl"><span>Зріз: <b>{{ uk(mm[i]) }} мм</b></span>
-      <input v-model.number="i" type="range" min="0" :max="mm.length - 1" step="1" aria-label="Товщина зрізу" /></label>
+      <input v-model.number="i" type="range" min="0" :max="mm.length - 1" step="1" aria-label="Товщина зрізу" :aria-valuetext="`${uk(mm[i])} мм`" /></label>
     <div class="st-out">
       <div class="bad"><b>{{ small }} HU</b>найяскравіший піксель у колі проти легені, {{ part('small') }} % від початкового</div>
       <div class="ok"><b>{{ big }} HU</b>великий вузол проти легені, {{ part('big') }} % від початкового</div>

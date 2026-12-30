@@ -35,7 +35,7 @@ const gap = computed(() => r3(cell(n.value, 'before')[0]) - r3(cell(n.value, 'in
       </svg>
     </div>
     <label class="fl-ctl"><span>Стовпців шуму: <b>{{ big(n) }}</b></span>
-      <input v-model.number="ni" type="range" min="0" :max="NS.length - 1" step="1" aria-label="Кількість стовпців шуму" /></label>
+      <input v-model.number="ni" type="range" min="0" :max="NS.length - 1" step="1" aria-label="Кількість стовпців шуму" :aria-valuetext="big(n)" /></label>
     <div class="fl-ctl"><span>Де відібрати 20 найкращих:</span>
       <div class="fl-pick" role="group" aria-label="Місце відбору">
         <button type="button" :aria-pressed="mode === 'before'" @click="mode = 'before'">на всіх знімках</button>

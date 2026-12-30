@@ -9,13 +9,15 @@ type Item = { key: string; name: string; src: string; grid: number; what: string
 const items = data.items as Item[]
 const i = ref(0), base = ref(items[0].seg[2]), gap = ref(10), depth = ref(16), half = ref(false)  // base — довжина в пікселях вихідного знімка
 const it = computed(() => items[i.value])
-const len = computed({ get: () => Math.floor(base.value / (half.value ? 2 : 1)), set: v => { base.value = v * (half.value ? 2 : 1) } })
+const len = computed({ get: () => base.value / (half.value ? 2 : 1), set: v => { base.value = v * (half.value ? 2 : 1) } })
 const what = computed(() => base.value === it.value.seg[2] ? it.value.what : 'відрізок')           // зсунутий відрізок — уже не орган
 const word = computed(() => {
+  if (len.value % 1) return 'пікселя'
   const a = len.value % 10, b = len.value % 100
   return a === 1 && b !== 11 ? 'піксель' : a > 1 && a < 5 && (b < 12 || b > 14) ? 'пікселі' : 'пікселів'
 })
 const uk = (v: number, d = 0) => v.toFixed(d).replace('.', ',')
+const px = computed(() => uk(len.value, len.value % 1 ? 1 : 0))
 const mag = computed(() => data.sdd / (data.sdd - gap.value))
 const step = computed(() => it.value.key === 'us' ? depth.value * 10 / it.value.depth_px! : it.value.key === 'xr' ? it.value.true! / mag.value : it.value.true! * (half.value ? 2 : 1))
 const real = computed(() => len.value * step.value)
@@ -54,10 +56,10 @@ function choose(k: number) { i.value = k; half.value = false; base.value = items
         </svg>
       </div>
       <div class="rl-side">
-        <p class="rl-what">{{ what }}: <b>{{ len }} {{ word }}</b></p>
+        <p class="rl-what">{{ what }}: <b>{{ px }} {{ word }}</b></p>
         <div class="rl-num">
-          <div class="rl-tile tag"><span>за записаним кроком</span><b>{{ byTag === null ? '—' : uk(byTag) + ' мм' }}</b><small>{{ it.tag === null ? 'кроку у файлі немає' : `${len} · ${uk(it.tag, 3)}` }}</small></div>
-          <div class="rl-tile real" :class="{ same }"><span>{{ it.key === 'us' ? 'якщо глибина ' + depth + ' см' : it.key === 'xr' ? 'у тілі' : 'насправді' }}</span><b>{{ uk(real) }} мм</b><small>{{ len }} · {{ uk(step, 3) }}</small></div>
+          <div class="rl-tile tag"><span>за записаним кроком</span><b>{{ byTag === null ? '—' : uk(byTag) + ' мм' }}</b><small>{{ it.tag === null ? 'кроку у файлі немає' : `${px} · ${uk(it.tag, 3)}` }}</small></div>
+          <div class="rl-tile real" :class="{ same }"><span>{{ it.key === 'us' ? 'якщо глибина ' + depth + ' см' : it.key === 'xr' ? 'у тілі' : 'насправді' }}</span><b>{{ uk(real) }} мм</b><small>{{ px }} · {{ uk(step, 3) }}</small></div>
         </div>
         <p class="rl-why" aria-live="polite">{{ why }}</p>
         <label>відрізок, пікселів <input v-model.number="len" type="range" :key="`${it.key}${half}`" :min="half ? 4 : 8" :max="max" step="1" aria-label="Довжина відрізка в пікселях" /></label>

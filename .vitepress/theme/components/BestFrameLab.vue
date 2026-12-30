@@ -45,7 +45,7 @@ const score = computed(() => {
     <div class="bf-main">
       <canvas ref="canvas" width="520" height="520" role="img" :aria-label="`Кадр ${at[k] + 1} з ${c.n}`" />
       <div class="bf-side">
-        <div class="bf-q">За яким кадром ви міряли б? Має бути видно і лобкове зчеплення вгорі, і голову плода.</div>
+        <div class="bf-q">За яким кадром ви міряли б? Має бути видно і лобковий симфіз вгорі, і голову плода.</div>
         <div class="bf-n">кадр {{ at[k] + 1 }} <span>із {{ c.n }}</span></div>
         <input type="range" min="0" :max="c.n - 1" :value="at[k]" aria-label="Номер кадру" @input="look(+($event.target as HTMLInputElement).value)">
         <div v-if="!open[k]" class="bf-btns"><button type="button" class="sf-btn" aria-label="Попередній кадр" @click="move(-1)">←</button><button type="button" class="sf-btn" aria-label="Наступний кадр" @click="move(1)">→</button><button type="button" class="sf-btn primary" @click="check">Беру цей кадр</button></div>

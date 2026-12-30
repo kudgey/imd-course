@@ -32,7 +32,7 @@ const gray = (x: number) => x <= lo.value ? 0 : x > hi.value ? 255 : Math.round(
 
 const share = computed(() => {
   let black = 0, white = 0
-  hist.forEach((n, i) => { const hu = data.hist_lo + i; if (hu <= lo.value) black += n; else if (hu > hi.value) white += n })
+  hist.forEach((n, i) => { const hu = data.hist_lo + i; const g = gray(hu); if (g === 0) black += n; else if (g === 255) white += n })
   return { black: 100 * black / data.n_fov, white: 100 * white / data.n_fov }
 })
 const [, fat, muscle] = tissues
@@ -117,7 +117,7 @@ const bars = (() => {
       </div>
       <div class="cw-side">
         <svg class="dg narrow" viewBox="0 0 400 240" role="img" :aria-label="`Вікно від ${num(lo)} до ${num(hi)} HU на гістограмі зрізу`">
-          <text x="14" y="16" class="k">пікселів із кожним HU, логарифм</text>
+          <text x="14" y="16" class="k">пікселів на кожні 20 HU, логарифм</text>
           <rect v-for="(b, i) in bars" :key="i" :x="b.x" :y="BASE - b.h" width="3.4" :height="b.h" class="cw-bar" />
           <rect :x="X(lo)" y="28" :width="Math.max(2, X(hi) - X(lo))" :height="BASE - 28" rx="5" class="cw-win" />
           <line x1="14" x2="386" :y1="BASE" :y2="BASE" class="ln thin" />

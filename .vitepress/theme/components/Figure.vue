@@ -1,28 +1,22 @@
 <script setup lang="ts">
-import { ref, onUnmounted } from 'vue'
+import { nextTick, ref } from 'vue'
 import { withBase } from 'vitepress'
 
 defineProps<{ src: string; alt?: string }>()
 
-const zoomed = ref<string | null>(null)
+const zoomed = ref<string | null>(null), box = ref<HTMLDialogElement | null>(null)
 
-function open(src: string) {
+/* справжній dialog: Esc, фокус усередині й повернення на рисунок робить сам браузер */
+async function open(src: string) {
   zoomed.value = src
-  document.addEventListener('keydown', onKey)
+  await nextTick()
+  box.value?.showModal()
 }
-function close() {
-  zoomed.value = null
-  document.removeEventListener('keydown', onKey)
-}
-function onKey(e: KeyboardEvent) {
-  if (e.key === 'Escape') close()
-}
-onUnmounted(() => document.removeEventListener('keydown', onKey))
 </script>
 
 <template>
   <figure class="uk-figure">
-    <div class="uk-figure__frame" @click="open(withBase(src))" :title="'Збільшити: ' + (alt || '')">
+    <div class="uk-figure__frame" role="button" tabindex="0" :aria-label="'Збільшити: ' + (alt || 'рисунок')" @click="open(withBase(src))" @keydown.enter.prevent="open(withBase(src))" @keydown.space.prevent="open(withBase(src))" :title="'Збільшити: ' + (alt || '')">
       <img :src="withBase(src)" :alt="alt" loading="lazy" />
     </div>
     <figcaption class="uk-figure__caption">
@@ -31,8 +25,9 @@ onUnmounted(() => document.removeEventListener('keydown', onKey))
   </figure>
 
   <Teleport to="body">
-    <div v-if="zoomed" class="uk-lightbox" @click="close">
+    <dialog v-if="zoomed" ref="box" class="uk-lightbox" :aria-label="alt || 'Збільшений рисунок'" @click="box?.close()" @close="zoomed = null">
       <img :src="zoomed" :alt="alt" />
-    </div>
+      <button type="button" class="uk-lightbox__x" aria-label="Закрити">×</button>
+    </dialog>
   </Teleport>
 </template>

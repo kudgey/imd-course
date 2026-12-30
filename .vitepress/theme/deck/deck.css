@@ -102,7 +102,7 @@ html.dk-on { overflow: hidden; font-size: 16px; }
 .dk .vp-doc .dk-plan li { counter-increment: p; position: relative; align-content: center; padding: 14px 24px 14px 88px; border-radius: 26px; background: var(--card); box-shadow: var(--nd-shadow); font-size: 24px; line-height: 1.3; } .dk .vp-doc .dk-plan li:has(> span) { color: var(--f-text-2); font-size: 23px; } .dk .vp-doc .dk-plan li:has(> span) > strong { display: block; color: var(--f-text); font-size: 26px; letter-spacing: -.018em; } .dk .vp-doc .dk-plan li > span { display: block; }
 .dk .vp-doc .dk-plan li::before { content: counter(p); position: absolute; left: 20px; top: calc(50% - 24px); width: 48px; height: 48px; border-radius: 15px; display: grid; place-items: center; font: 700 23px var(--nd-font); color: var(--tct); background: var(--uk-accent-soft); }
 /* той самий план посеред лекції: видно, де ми зараз */
-.dk .vp-doc .dk-plan.is-now li:not(.now) { opacity: .42; } .dk .vp-doc .dk-plan.is-now li.now { box-shadow: 0 0 0 3px var(--uk-accent), var(--nd-shadow); }
+.dk .vp-doc .dk-plan.is-now li:not(.now) { background: transparent; box-shadow: none; } .dk .vp-doc .dk-plan.is-now li:not(.now) > strong { color: var(--f-text-2); } .dk .vp-doc .dk-plan.is-now li.now { box-shadow: 0 0 0 3px var(--uk-accent), var(--nd-shadow); }
 
 /* віджети: ті самі, що в лекції, лише більші; полотно спільне, тож власних рамок у них немає */
 .dk .k-widget .dk-body { justify-content: center; gap: 10px; padding: 14px 24px; } .dk .k-widget .dk-body > p { font-size: 24px; line-height: 1.3; } .dk .k-widget .uk-sf { margin: 0; } .dk .k-widget .dk-zoom { zoom: var(--z, 1.35); } .dk .k-widget .kl { max-width: 1000px; margin: 0 auto; } .dk .kl .kl-tabs { justify-content: center; }
@@ -127,8 +127,8 @@ html.dk-on { overflow: hidden; font-size: 16px; }
 
 /* огляд */
 .dk.over { overflow-y: auto; cursor: auto; } .dk.over .dk-stage, .dk.over .dk-stage > div, .dk.over .dk-stage > div > div { height: auto; }
-.dk.over .dk-stage > div > div { display: grid; grid-template-columns: repeat(auto-fill, minmax(256px, 1fr)); gap: 18px; padding: 70px 24px 80px; justify-items: center; }
-.dk.over .dk-cell { position: relative; inset: auto; display: block; width: 256px; height: 144px; border-radius: 16px; overflow: hidden; background: var(--vp-c-bg-elv); box-shadow: var(--nd-shadow); cursor: pointer; } .dk.over .dk-cell * { pointer-events: none; }
+.dk.over .dk-stage > div > div { display: grid; grid-template-columns: repeat(auto-fill, minmax(256px, 1fr)); gap: 18px; padding: calc(var(--ph, 56px) + 14px) 24px 80px; justify-items: center; }
+.dk.over .dk-cell { scroll-margin: calc(var(--ph, 56px) + 14px) 0 80px; position: relative; inset: auto; display: block; width: 256px; height: 144px; border-radius: 16px; overflow: hidden; background: var(--vp-c-bg-elv); box-shadow: var(--nd-shadow); cursor: pointer; } .dk.over .dk-cell * { pointer-events: none; }
 .dk.over .dk-cell.cur { outline: 3px solid var(--tct); outline-offset: 2px; } .dk.over .dk-slide { left: 0; top: 0; margin: 0; transform-origin: 0 0; transform: scale(.2); animation: none; } .dk.over .dk-slide > footer { right: 24px; top: auto; bottom: 20px; padding: 14px 24px; border-radius: 40px; background: var(--card); box-shadow: 0 0 0 2px var(--hair); font-size: 48px; line-height: 1; color: var(--f-text); } .dk.over .dk-slide > footer span { display: none; }
 .dk.over .dk-nav { position: fixed; } .dk-parts { position: fixed; left: 0; right: 0; top: 0; display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 24px; background: linear-gradient(var(--vp-c-bg) 70%, transparent); z-index: 6; }
 
@@ -147,7 +147,7 @@ html.dk-on { overflow: hidden; font-size: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { .dk-slide { animation: none; } .dk * { transition: none !important; } }
 @media print {
-  @page { size: 1280px 720px; margin: 0; }
+  @page deck { size: 1280px 720px; margin: 0; } .dk-cell { page: deck; }
   html.dk-on { overflow: visible; } .dk-stage, .dk-stage > div, .dk-stage > div > div { height: auto; } .dk { position: static; overflow: visible; background: none; } .dk-nav, .dk-bar, .dk-parts, .dk-black, .dk-turn { display: none !important; }
   .dk-cell { position: relative; display: block !important; width: 1280px; height: 720px; break-after: page; overflow: hidden; } .dk-slide { transform: none; left: 0; top: 0; margin: 0; animation: none; }
 }

@@ -30,7 +30,7 @@ const dots = computed(() => {
   return S.value.map((v, i) => {
     const b = Math.round(v * 46), k = `${Y[i]}-${b}`, n = seen[k] = (seen[k] ?? -1) + 1
     const step = 6
-    return { i, x: X(b / 46), y: Y[i] ? 112 - (n % 16) * step : 128 + (n % 16) * step, dx: Math.floor(n / 16) * 6 }
+    return { i, x: X(v), y: Y[i] ? 112 - (n % 16) * step : 128 + (n % 16) * step, dx: Math.floor(n / 16) * 6 }
   })
 })
 </script>

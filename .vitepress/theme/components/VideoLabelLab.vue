@@ -56,7 +56,7 @@ onMounted(load)
         <div class="vl-row" role="group" aria-label="Відео">
           <button v-for="(c, i) in data.clips" :key="c.src" type="button" class="sf-btn" :class="{ primary: i === which }" :aria-pressed="i === which" @click="choose(i)">{{ c.title }}</button>
         </div>
-        <p>Потрібна площина: <b>угорі світлий овал</b> лобкового зчеплення, <b>під ним дуга</b> голови плода, обидва видно повністю.</p>
+        <p>Потрібна площина: <b>угорі світлий овал</b> лобкового симфізу, <b>під ним дуга</b> голови плода, обидва видно повністю.</p>
         <label class="vl-ctl"><span>кадр <b>{{ k + 1 }}</b> / {{ n }}</span><input v-model.number="k" type="range" min="0" :max="n - 1" step="1" aria-label="Кадр" /></label>
         <div class="vl-row">
           <button type="button" class="sf-btn" @click="mark('from')">Звідси видно</button>
